@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://sakhr.vercel.app/sitemap.xml
