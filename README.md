@@ -26,7 +26,7 @@ Bilingual (**English / Arabic**) Arabic-first personal portfolio showcasing nati
 
 ## Architecture
 
-This portfolio (`v3`) is intentionally shipped as a **self-contained, zero-build static site**:
+This portfolio is intentionally shipped as a **self-contained, zero-build static site**:
 
 - **Single-file bundle (`index.html`)**: Markup, styles, scripts, and self-hosted fonts are inlined so the page loads with **zero external CDN requests**.
 - **Bilingual & BiDi-first**: Instant `EN / AR` switching with full `RTL/LTR` direction handling and persisted preference.
@@ -40,6 +40,9 @@ This portfolio (`v3`) is intentionally shipped as a **self-contained, zero-build
 
 ```text
 .
+├── .gitignore      # Git ignore rules
+├── .vercelignore   # Files excluded from static Vercel deployment
+├── AGENTS.md       # Contributor & agent guidelines and invariants
 ├── index.html      # Complete self-contained bilingual portfolio (HTML/CSS/JS + inlined fonts & motion libs)
 ├── og-image.png    # Open Graph / social preview image (1200×630)
 ├── vercel.json     # Static hosting config, clean URLs, and HTTP security/cache headers
@@ -72,6 +75,7 @@ Deployed automatically as a static site on **Vercel** (`framework: null`, `outpu
 ## Contact
 
 - Website: [sakhr.vercel.app](https://sakhr.vercel.app)
+- Email: [alhetar.sakhr@gmail.com](mailto:alhetar.sakhr@gmail.com)
 - GitHub: [@sakrfaisal](https://github.com/sakrfaisal)
 - X: [@dev_sakhr](https://x.com/dev_sakhr)
 

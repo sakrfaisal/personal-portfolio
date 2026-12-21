@@ -1,1 +1,5 @@
 .DS_Store
+.git
+.gitignore
+README.md
+AGENTS.md
