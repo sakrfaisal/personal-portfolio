@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-page-lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta name="description" content="Sakhr Alhetar — Independent builder shipping native iOS, macOS, and web tools designed Arabic-first." />
 <link rel="canonical" href="https://sakhr.vercel.app/" />
+<link rel="alternate" hreflang="en" href="https://sakhr.vercel.app/" />
+<link rel="alternate" hreflang="ar" href="https://sakhr.vercel.app/ar/" />
+<link rel="alternate" hreflang="x-default" href="https://sakhr.vercel.app/" />
 <meta property="og:title" content="Sakhr Alhetar — Portfolio" />
 <meta property="og:description" content="Independent builder shipping native iOS, macOS, and web tools — Musaidi, BidiFix, ParcelPair, Anki Toolbox, Afaq Studio, and Turkish Study Notebook." />
 <meta property="og:type" content="website" />
@@ -22,8 +25,9 @@
 <meta name="twitter:description" content="Independent builder shipping native iOS, macOS, and web tools designed Arabic-first." />
 <meta name="twitter:image" content="https://sakhr.vercel.app/og-image.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Crect x='10' y='44' width='44' height='9' fill='%23ff4d00'/%3E%3C/svg%3E" />
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/anton-400-latin.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/ibm-plex-sans-arabic-400-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/anton-400-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-arabic-400-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/styles.css?v=20261226" />
 <title>Sakhr Alhetar — Portfolio</title>
 <script type="application/ld+json">
 {
@@ -63,6 +67,8 @@
       "softwareVersion": "1.4.8",
       "description": "Arabic-first iPhone assistant turning natural Arabic speech and text into organized notes, tasks, and reminders.",
       "url": "https://github.com/sakrfaisal/musaidi",
+      "releaseNotes": "https://github.com/sakrfaisal/musaidi/releases/tag/v1.4.8",
+      "image": "https://sakhr.vercel.app/assets/projects/musaidi-home.webp",
       "author": { "@id": "https://sakhr.vercel.app/#person" }
     },
     {
@@ -73,6 +79,8 @@
       "softwareVersion": "1.1.0",
       "description": "Lightweight macOS menu bar utility that fixes broken mixed Arabic and English text direction.",
       "url": "https://github.com/sakrfaisal/BidiFix",
+      "downloadUrl": "https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0",
+      "image": "https://sakhr.vercel.app/assets/projects/bidifix.webp",
       "author": { "@id": "https://sakhr.vercel.app/#person" }
     },
     {
@@ -82,6 +90,7 @@
       "applicationCategory": "UtilitiesApplication",
       "description": "Browser-local vector PDF splitter and cropper for 4x6 thermal shipping labels and packing slips with zero uploads.",
       "url": "https://app.parcelpair.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/parcelpair.webp",
       "author": { "@id": "https://sakhr.vercel.app/#person" }
     },
     {
@@ -91,6 +100,7 @@
       "applicationCategory": "UtilitiesApplication",
       "description": "Browser-local privacy-first workbench for editing, inspecting, converting, and diffing Anki .apkg decks.",
       "url": "https://app.ankitoolbox.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/ankitoolbox.webp",
       "author": { "@id": "https://sakhr.vercel.app/#person" }
     },
     {
@@ -100,6 +110,7 @@
       "inLanguage": "ar",
       "description": "Arabic-first RTL showcase website for handmade digital invitations and birth announcements.",
       "url": "https://web.afaq-studio.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/afaq.webp",
       "creator": { "@id": "https://sakhr.vercel.app/#person" }
     },
     {
@@ -109,485 +120,19 @@
       "applicationCategory": "EducationalApplication",
       "description": "Arabic-language study companion for learning Turkish without double translation.",
       "url": "https://turkish-course-sums.vercel.app/",
+      "image": "https://sakhr.vercel.app/assets/projects/turkish.webp",
       "author": { "@id": "https://sakhr.vercel.app/#person" }
     }
   ]
 }
 </script>
-<script>
-/* Language is decided before first paint: URL hash takes precedence (#ar/#en),
-   then saved localStorage preference, defaulting to English on first visit. */
-(function(){
-  var hash = location.hash || "";
-  var saved = "";
-  try { saved = localStorage.getItem("sakhr_lang") || ""; } catch(e){}
-  var ar = /(^|[#&])ar($|&)/.test(hash) || (!/(^|[#&])en($|&)/.test(hash) && saved === "ar");
-  window.__initialLang = ar ? "ar" : "en";
-  if (ar){
-    var r = document.documentElement;
-    r.lang = "ar"; r.dir = "rtl"; r.classList.add("lang-ar");
-    document.title = "صخر الهتار — معرض أعمال";
-  }
-  try {
-    if (sessionStorage.getItem("sakhr_seen") === "1"){
-      document.documentElement.classList.add("loader-skip");
-    }
-  } catch(e){}
-})();
-</script>
-<style>
-/* Self-hosted fonts (OFL) served from local /assets/fonts/: zero third-party requests. */
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/anton-400-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/anton-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ibm-plex-mono-400-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('./assets/fonts/ibm-plex-mono-500-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('./assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-400-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-400-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-500-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-500-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-600-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-600-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('./assets/fonts/ibm-plex-sans-arabic-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:700 900;font-display:swap;src:url('./assets/fonts/noto-kufi-arabic-700-900-ar.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:700 900;font-display:swap;src:url('./assets/fonts/noto-kufi-arabic-700-900-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:700 900;font-display:swap;src:url('./assets/fonts/noto-kufi-arabic-700-900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
-:root{
-  --black:#0a0a0a; --ink:#edece6; --dim:#9a998f; --line:#2a2a28;
-  --signal:#ff4d00; --scrollbar-thumb:#d94400; --scrollbar-track:var(--black); --panel1:#111110; --panel2:#151514; --panel3:#191917; --panel4:#1e1e1c; --panel5:#232320;
-  --ok:#3dd68c;
-  --display:"Anton","Arial Narrow",sans-serif;
-  --arabic:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;
-  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:auto;scrollbar-gutter:stable;overflow-x:clip}
-html,.cd-body{scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);scrollbar-width:thin}
-@media (prefers-contrast: more){
-  :root{--scrollbar-thumb:var(--ink);--scrollbar-track:var(--black)}
-  .cd-body{--scrollbar-track:var(--black)}
-}
-@supports not (scrollbar-color: auto){
-  html,.cd-body{scrollbar-width:auto}
-  html::-webkit-scrollbar,.cd-body::-webkit-scrollbar{width:8px;height:8px}
-  html::-webkit-scrollbar-track,.cd-body::-webkit-scrollbar-track{background:var(--scrollbar-track)}
-  html::-webkit-scrollbar-thumb,.cd-body::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
-  html::-webkit-scrollbar-thumb:hover,.cd-body::-webkit-scrollbar-thumb:hover{background:var(--signal)}
-}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{
-  background:var(--black);color:var(--ink);font-family:var(--body);
-  font-size:17px;line-height:1.6;overflow-x:clip;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  -webkit-font-smoothing:antialiased;
-}
-html[dir="rtl"] body{line-height:1.85}
-/* While Arabic is being applied before first paint, hold the page (layout
-   space is kept, so nothing shifts) behind the preloader. */
-html.lang-ar body>*:not(#loader){visibility:hidden}
-html.loader-skip #loader{display:none!important}
-::selection{background:var(--signal);color:var(--black)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.75rem}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-/* Arabic letters must never be tracked apart — in either language mode. */
-[dir="rtl"] *,[lang="ar"],.ar-txt{letter-spacing:0!important}
-[dir="rtl"] .mono{font-family:var(--arabic);text-transform:none;font-weight:600;font-size:.86rem}
-.wrap{width:min(1440px,100% - 3rem);margin-inline:auto}
-@media(max-width:640px){.wrap{width:calc(100% - 2.5rem)}}
-.only-ar{display:none!important}
-html[lang="ar"] .only-ar{display:inline!important}
-html[lang="ar"] .only-en{display:none!important}
-
-/* Accessible visually-hidden utility (skip links opt out on focus) */
-.visually-hidden:where(:not(:focus-within,:active)){
-  position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;
-  width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
-  border:0!important;white-space:nowrap!important;
-}
-.skip-link:focus-visible{
-  position:fixed;top:.75rem;inset-inline-start:.75rem;z-index:250;
-  background:var(--signal);color:var(--black);font-weight:800;font-size:.95rem;
-  padding:.65rem 1.2rem;border-radius:4px;outline:2px solid var(--ink);outline-offset:2px;
-}
-
-/* ---------- preloader ---------- */
-#loader{position:fixed;inset:0;z-index:200;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem}
-#loader .l-top{display:flex;justify-content:space-between;gap:1rem;color:var(--dim)}
-#loader .l-name{font-family:var(--display);font-size:clamp(4rem,16vw,11rem);line-height:1;text-align:center;text-transform:uppercase}
-html[lang="ar"] #loader .l-name{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.3}
-#loader .l-name .dot{color:var(--signal)}
-#loader .l-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
-#loader .l-count{font-family:var(--display);font-size:clamp(3rem,10vw,6rem);line-height:.9;color:var(--signal);direction:ltr;min-width:2.1em;text-align:end;font-variant-numeric:tabular-nums}
-#loader .l-bar{height:2px;background:var(--line);margin-top:1rem;overflow:hidden}
-#loader .l-bar i{display:block;height:100%;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left}
-#loader.done{pointer-events:none}
-/* CSS failsafe: even if animation frames are throttled, the curtain can never trap the page. */
-#loader{animation:loaderFailsafe .6s cubic-bezier(.65,0,.35,1) 2.8s forwards}
-@keyframes loaderFailsafe{to{transform:translateY(-100%);visibility:hidden}}
-
-/* ---------- wipe (language flip) ---------- */
-#wipe{position:fixed;inset:0;z-index:190;background:var(--signal);transform:scaleX(0);transform-origin:left;pointer-events:none;display:grid;place-items:center}
-#wipe span{font-weight:900;font-size:clamp(2.4rem,9vw,6rem);color:var(--black);opacity:0;font-family:var(--arabic)}
-#wipe span.latin{font-family:var(--display);font-weight:400;text-transform:uppercase}
-
-/* ---------- cursor ---------- */
-#cursor{position:fixed;top:0;left:0;z-index:180;width:0;height:0;
-  pointer-events:none;opacity:0;display:none;
-  transition:opacity .2s ease;mix-blend-mode:difference;will-change:transform}
-#cursor::after{content:"";position:absolute;left:-32px;top:-32px;width:64px;height:64px;
-  border-radius:50%;background:var(--signal);
-  transform:scale(.21875);transform-origin:center;
-  transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s ease;will-change:transform}
-#cursor.big::after{transform:scale(1);background:#fff}
-@media (hover: hover) and (pointer: fine){#cursor{display:block}}
-
-/* ---------- top bar ---------- */
-header{position:fixed;top:0;left:0;right:0;height:76px;z-index:100;color:var(--ink);
-  background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:1rem;height:76px}
-.bar .logo{font-family:var(--display);font-size:1.15rem;letter-spacing:.04em;display:inline-flex;align-items:center;min-height:2.75rem;flex:none;text-transform:uppercase}
-html[dir="rtl"] .bar .logo{font-family:var(--arabic);font-weight:900;text-transform:none}
-.bar .logo sup{color:var(--signal);font-size:.65em}
-.nav{display:flex;align-items:center;gap:.25rem;margin-inline-start:1.5rem}
-.nav a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding-inline:.8rem;color:var(--dim);font-weight:500;transition:color .22s ease;white-space:nowrap}
-.nav a:hover,.nav a[aria-current="location"]{color:var(--ink)}
-.nav a::after{content:"";position:absolute;inset-inline:.8rem;bottom:.65rem;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}
-[dir="rtl"] .nav a::after{transform-origin:right}
-.nav a[aria-current="location"]::after,.nav a:hover::after{transform:scaleX(1)}
-.bar .idx{margin-inline-start:auto;color:var(--dim);width:9.5rem;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-.nav-menu-btn{display:none;margin-inline-start:auto;align-items:center;gap:.45rem;padding:.45rem .85rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:.82rem;font-weight:600;min-height:2.4rem}
-.nav-menu-btn[aria-expanded="true"]{border-color:var(--signal);color:var(--signal)}
-.mobile-nav{position:fixed;top:76px;inset-inline:0;z-index:99;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:.6rem 1.25rem 1rem;display:flex;flex-direction:column;gap:.15rem}
-.mobile-nav[hidden]{display:none!important}
-.mobile-nav a{display:flex;align-items:center;justify-content:space-between;min-height:3rem;padding-inline:.25rem;border-bottom:1px solid var(--line);font-weight:700;font-size:1.05rem;color:var(--ink)}
-.mobile-nav a:last-child{border-bottom:none}
-.mobile-nav a[aria-current="location"]{color:var(--signal)}
-.mobile-nav a .m-num{color:var(--dim);font-family:var(--mono);font-size:.78rem}
-.lang-toggle{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
-.lang-toggle button{padding:.45rem 1.05rem;font-weight:700;font-size:.95rem;color:var(--dim);transition:background .25s,color .25s}
-.lang-toggle button.active{background:var(--ink);color:var(--black)}
-.lang-toggle button:not(.active):hover{color:var(--ink)}
-@media(max-width:1060px){.bar .idx{display:none}.nav{margin-inline-end:auto}}
-@media(max-width:768px){
-  .nav{display:none}
-  .nav-menu-btn{display:inline-flex}
-  .lang-toggle button{padding:.4rem .82rem;font-size:.88rem}
-  .bar{gap:.6rem}
-}
-
-/* ---------- availability badge ---------- */
-.avail{display:inline-flex;align-items:center;gap:.55rem;padding:.38rem .85rem;border:1px solid var(--line);border-radius:999px;background:rgba(61,214,140,.06);color:var(--ink);width:fit-content;max-width:100%}
-.avail .avail-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;position:relative}
-.avail .avail-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);opacity:.5;animation:pulse 2.2s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.6);opacity:.65}70%,100%{transform:scale(1.65);opacity:0}}
-.avail span:last-child{font-size:.76rem;line-height:1.3}
-[dir="rtl"] .avail span:last-child{font-size:.82rem}
-
-/* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;position:relative;padding-top:76px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(237,236,230,.045) calc(25% - 1px) 25%)}
-.hero-wrap{flex:1;display:flex;flex-direction:column;position:relative;width:min(1440px,100% - 3rem);margin-inline:auto;padding-top:1.5rem}
-@media(max-width:640px){.hero-wrap{width:calc(100% - 2.5rem)}}
-.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;justify-content:space-between;color:var(--dim);padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
-.hero-meta b{color:var(--ink);font-weight:500}
-.hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 22.5rem;gap:2.5rem;align-items:center;padding-block:1.6rem 1.8rem}
-.hero h1{line-height:.88;text-transform:uppercase;min-width:0}
-.hero h1:focus{outline:none}
-.h-line{display:block;overflow:hidden;padding-block:.09em;margin-block:-.09em}
-.h-inner{display:block;will-change:transform;white-space:nowrap}
-.h-line1 .h-inner{font-family:var(--display);font-size:clamp(4.6rem,17.5vw,16.5rem)}
-.h-line2 .h-inner{font-family:var(--display);font-size:clamp(4.6rem,17.5vw,16.5rem);color:var(--signal);text-align:end}
-html[dir="rtl"] .hero h1{text-transform:none;line-height:1.22}
-html[dir="rtl"] .h-line1 .h-inner{font-family:var(--arabic);font-weight:900;font-size:clamp(4.8rem,17vw,16rem)}
-html[dir="rtl"] .h-line2 .h-inner{font-family:var(--arabic);font-weight:900;font-size:clamp(4.2rem,15vw,14rem)}
-.hero-side-col{border-inline-start:1px solid var(--line);padding-inline-start:1.6rem;display:flex;flex-direction:column;gap:1.2rem}
-.role{font-size:clamp(1.5rem,2.4vw,2.05rem);font-weight:600;line-height:1.4}
-.role .rot{display:block;position:relative;height:1.45em;overflow:hidden;color:var(--signal);font-weight:800;white-space:nowrap}
-.role .rot span{position:absolute;inset-inline:0;top:0;display:block;will-change:transform,opacity}
-.role .rot #rotB{opacity:0}
-html[dir="rtl"] .role .rot{font-family:var(--arabic)}
-.hero-side{color:var(--dim);font-size:.98rem;line-height:1.65}
-html[dir="rtl"] .hero-side{line-height:1.9}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.2rem}
-.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.85rem;padding:.65rem 1.25rem;font-weight:700;font-size:.95rem;transition:transform .2s,background .25s,color .25s,border-color .25s}
-.btn-primary{background:var(--signal);color:var(--black)}
-.btn-primary:hover{background:var(--ink)}
-.btn-ghost{border:1px solid var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink);background:rgba(255,255,255,.06)}
-.btn-primary:active,.btn-ghost:active{transform:scale(.97)}
-.scroll-cue{display:flex;align-items:center;gap:.9rem;color:var(--dim);margin-top:.2rem}
-.scroll-cue .track{width:1px;height:44px;background:rgba(237,236,230,.22);position:relative;overflow:hidden;flex:none}
-.scroll-cue .track i{position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--signal);animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes cue{0%{top:-40%}60%,100%{top:110%}}
-@media(max-width:960px){
-  .hero-main{grid-template-columns:minmax(0,1fr);align-items:end;gap:1.5rem;padding-block:1.2rem 1.5rem}
-  .h-line1 .h-inner{font-size:clamp(4.2rem,26vw,10rem)}
-  .h-line2 .h-inner{font-size:clamp(4.2rem,23.5vw,10rem)}
-  html[dir="rtl"] .h-line1 .h-inner{font-size:clamp(4.4rem,29vw,10rem)}
-  html[dir="rtl"] .h-line2 .h-inner{font-size:clamp(3.9rem,24vw,9rem)}
-  .hero-side-col{border-inline-start:none;border-top:1px solid var(--line);padding-inline-start:0;padding-top:1.25rem;gap:1rem}
-  .scroll-cue{display:none}
-}
-.marquee{border-block:1px solid var(--line);overflow:hidden;direction:ltr;height:4.4rem;display:flex;align-items:center;position:relative;background:var(--black)}
-.mq-track{display:flex;width:max-content;will-change:transform;align-items:center}
-.mq-track .mq-set{display:flex;flex:none;align-items:center}
-.mq-item{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.1rem,2.6vw,1.7rem);line-height:1;padding-inline:1.4rem;white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
-.mq-item::after{content:"";width:9px;height:9px;background:var(--signal);flex:none}
-.mq-item.ar{font-family:var(--arabic);font-weight:800;text-transform:none;letter-spacing:0!important}
-
-/* ---------- manifesto ---------- */
-.manifesto{position:relative;min-height:300svh}
-.manifesto-sticky{position:sticky;top:76px;min-height:calc(100svh - 76px);display:flex;align-items:center;padding-block:3.5rem}
-.manifesto .mono{color:var(--signal);margin-bottom:2rem;display:block}
-.mani-text{font-weight:800;font-size:clamp(1.9rem,5.6vw,4.3rem);line-height:1.5;max-width:19em}
-[dir="ltr"] .mani-text{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.16;letter-spacing:.01em}
-[dir="rtl"] .mani-text{font-family:var(--arabic);line-height:1.65}
-.mani-text .w{opacity:.16;will-change:opacity}
-.mani-text .hl{color:var(--signal)}
-
-/* ---------- work ---------- */
-.work-head{padding-block:6rem 3rem;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
-.work-head h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(3rem,10vw,8.5rem);line-height:.95}
-[dir="rtl"] .work-head h2{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.3}
-.work-head .mono{color:var(--dim)}
-.panels{padding-bottom:12vh}
-.panel{position:sticky;top:76px;min-height:calc(100svh - 76px);border-top:1px solid var(--line);
-  display:flex;flex-direction:column;overflow:hidden;will-change:transform;isolation:isolate}
-.panel .p-scrim{position:absolute;inset:0;background:#0a0a0a;opacity:0;pointer-events:none;z-index:2;will-change:opacity}
-.panel[data-i="0"]{background:var(--signal);color:var(--black)}
-.panel[data-i="1"]{background:var(--panel1)}
-.panel[data-i="2"]{background:var(--panel2)}
-.panel[data-i="3"]{background:var(--panel3)}
-.panel[data-i="4"]{background:var(--panel4)}
-.panel[data-i="5"]{background:var(--panel5)}
-.panel-in{position:relative;z-index:1;padding:clamp(1.4rem,4vw,3.2rem);display:grid;gap:2rem;flex:1;align-content:space-between}
-@media(min-width:960px){.panel-in{grid-template-columns:1.25fr .75fr}}
-.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.p-index{font-family:var(--display);font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;direction:ltr}
-.p-index em{font-style:normal;color:var(--signal)}
-/* WCAG AA contrast fix: dark muted text on #ff4d00 signal background */
-.panel[data-i="0"] .p-index em{color:rgba(10,10,10,.78)}
-.p-status{text-align:end;opacity:.82;max-width:17rem}
-.p-name{font-family:var(--display);text-transform:uppercase;font-size:clamp(3.1rem,9.5vw,8.6rem);line-height:.98;margin-top:1.1rem}
-.p-name.long-name{font-size:clamp(2.5rem,7vw,6.2rem)}
-[dir="rtl"] .p-name{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.3;font-size:clamp(2.9rem,8vw,7.2rem)}
-[dir="rtl"] .p-name.latin-name{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.05}
-.p-sub{margin-top:.9rem;color:var(--signal);font-weight:700;font-size:clamp(1.05rem,2.2vw,1.35rem)}
-.panel[data-i="0"] .p-sub{color:var(--black)}
-.p-desc{font-size:clamp(1.08rem,2.4vw,1.42rem);font-weight:500;line-height:1.6;max-width:26em;margin-top:1.1rem}
-[dir="rtl"] .p-desc{line-height:1.95}
-.p-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.8rem;margin-top:2rem}
-.p-stack{opacity:.76;direction:ltr;unicode-bidi:isolate}
-[dir="rtl"] .p-stack{text-align:end}
-.p-link{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.02rem;border-bottom:2px solid currentColor;padding-bottom:.15rem;min-height:2.75rem}
-.p-link .arr{display:inline-block;transition:transform .3s cubic-bezier(.65,0,.35,1)}
-.p-link:hover .arr{transform:translate(4px,-4px)}
-[dir="rtl"] .p-link:hover .arr{transform:translate(-4px,-4px)}
-.p-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.05rem;border:1px solid currentColor;font-weight:700;font-size:.94rem;min-height:2.75rem;transition:background .22s,color .22s,transform .18s}
-.p-btn:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
-.panel[data-i="0"] .p-btn:hover{background:var(--black);color:var(--signal);border-color:var(--black)}
-.p-btn:active{transform:scale(.97)}
-.p-mock{display:flex;align-items:center;justify-content:center;min-height:220px}
-.p-mock svg{width:min(100%,380px);max-height:54svh;height:auto;overflow:visible;direction:ltr}
-.mock-line{fill:none;stroke:currentColor;stroke-width:1.6}
-.mock-dim{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.45}
-.mock-fill{fill:var(--signal)}
-.panel[data-i="0"] .mock-fill{fill:var(--black)}
-.mock-text{fill:currentColor;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
-.mock-ar{fill:currentColor;font-family:var(--arabic);font-weight:700;font-size:17px;letter-spacing:0!important}
-html[dir="rtl"] .p-mock svg .mock-text[data-ar]{font-family:var(--arabic);font-weight:700;letter-spacing:0!important}
-@media(max-width:959px){
-  .panel-in{gap:1.2rem}
-  .p-mock{min-height:0;justify-content:flex-start}
-  .p-mock svg{width:min(72vw,300px);max-height:30svh}
-  .p-foot{margin-top:1.4rem;gap:.7rem 1.2rem}
-}
-@media(max-height:620px){
-  .panel{position:relative;top:auto;min-height:auto}
-}
-
-/* ---------- case study native <dialog> ---------- */
-.case-dialog{
-  margin:auto;width:min(760px,calc(100% - 2rem));max-height:min(88svh,780px);
-  background:#111110;color:var(--ink);border:1px solid var(--line);
-  padding:0;overflow:hidden;
-}
-.case-dialog[open]{display:flex;flex-direction:column}
-.case-dialog:modal{overscroll-behavior:contain}
-.case-dialog::backdrop{
-  background:rgba(0,0,0,.78);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  overflow:hidden;overscroll-behavior:contain;
-}
-.cd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.4rem 1.6rem 1.1rem;border-bottom:1px solid var(--line);flex:none}
-.cd-kicker{color:var(--signal);display:block;margin-bottom:.35rem}
-.cd-title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.1rem);line-height:1}
-[dir="rtl"] .cd-title{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.3}
-[dir="rtl"] .cd-title.latin-name{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.05}
-.cd-sub{color:var(--dim);margin-top:.3rem;font-size:1rem}
-.cd-close{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1px solid var(--line);font-size:1.3rem;line-height:1;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
-.cd-close:hover{background:var(--signal);border-color:var(--signal);color:var(--black)}
-.cd-body{--scrollbar-track:var(--panel1);padding:1.4rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:1.4rem;flex:1 1 auto;min-height:0}
-.cd-section h2{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:.55rem}
-[dir="rtl"] .cd-section h2{font-family:var(--arabic);font-size:.88rem;font-weight:700;text-transform:none;letter-spacing:0}
-.cd-section p{color:var(--ink);line-height:1.7}
-[dir="rtl"] .cd-section p{line-height:1.95}
-.cd-list{list-style:none;display:grid;gap:.65rem}
-.cd-list li{position:relative;padding-inline-start:1.25rem;color:var(--ink);line-height:1.65}
-.cd-list li::before{content:"";position:absolute;inset-inline-start:0;top:.68em;width:7px;height:7px;background:var(--signal)}
-.cd-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem;direction:ltr;justify-content:flex-start}
-[dir="rtl"] .cd-meta{justify-content:flex-end}
-.cd-chip{border:1px solid var(--line);padding:.28rem .65rem;font-family:var(--mono);font-size:.75rem;color:var(--dim);letter-spacing:.04em}
-.cd-links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem}
-.cd-note{color:var(--dim);font-size:.92rem}
-.cd-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.6rem;border-top:1px solid var(--line);background:#0d0d0c;flex:none}
-.cd-nav-btn{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.92rem;color:var(--dim);padding:.4rem .2rem;min-height:2.75rem;transition:color .2s}
-.cd-nav-btn:hover{color:var(--ink)}
-@media(max-width:640px){
-  .case-dialog{width:calc(100% - 1.25rem);max-height:90svh}
-  .cd-head,.cd-body,.cd-foot{padding-inline:1.15rem}
-}
-
-/* ---------- bidi moment (the interactive mixed-direction lab) ---------- */
-.bidi{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:7rem}
-.bidi .mono{color:var(--signal)}
-.bidi h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.6rem,8vw,6.5rem);line-height:.98;margin-top:1rem}
-[dir="rtl"] .bidi h2{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.35}
-.bidi .sub{color:var(--dim);max-width:38em;margin-top:1.2rem;font-size:1.05rem}
-.bidi-presets{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
-.bidi-preset{border:1px solid var(--line);padding:.45rem 1rem;font-size:.88rem;font-weight:600;color:var(--dim);min-height:2.6rem;transition:background .2s,color .2s,border-color .2s}
-.bidi-preset:hover{color:var(--ink);border-color:var(--ink)}
-.bidi-preset.active{background:var(--ink);color:var(--black);border-color:var(--ink)}
-.bidi-stage{border:1px solid var(--line);margin-top:1.2rem;padding:clamp(1.6rem,5vw,3.5rem);position:relative}
-.bidi-stage .stage-tag{position:absolute;top:-.7em;inset-inline-start:1.2rem;background:var(--black);padding-inline:.7rem;color:var(--dim);white-space:nowrap}
-#bidiSentence{display:flex;flex-wrap:wrap;gap:.35em .55em;font-family:var(--arabic);font-weight:800;
-  font-size:clamp(1.7rem,5.4vw,3.6rem);line-height:1.55;direction:ltr;text-align:left;unicode-bidi:isolate;
-  min-height:clamp(9.5rem,26vw,14rem);align-content:center;letter-spacing:0!important}
-#bidiSentence.fixed{direction:rtl;text-align:right}
-#bidiSentence .bw{display:inline-block;will-change:transform;letter-spacing:0!important;unicode-bidi:isolate}
-#bidiSentence .bw.foreign{color:var(--signal);font-family:var(--display);font-weight:400}
-.bidi-controls{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-top:1.8rem;min-height:3.4rem}
-#bidiBtn{background:var(--signal);color:var(--black);font-weight:800;font-size:1.05rem;padding:.9rem 2rem;display:inline-flex;gap:.7rem;align-items:center;transition:transform .2s;min-width:11rem;justify-content:center}
-#bidiBtn:active{transform:scale(.97)}
-#bidiState{color:var(--dim)}
-#bidiState b{color:var(--ink);font-weight:600}
-.bidi-custom{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
-.bidi-custom input{
-  flex:1 1 16rem;min-height:2.9rem;background:#121211;color:var(--ink);border:1px solid var(--line);
-  padding:.6rem .95rem;font:inherit;font-size:.98rem;direction:auto;
-}
-.bidi-custom input::placeholder{color:var(--dim)}
-.bidi-custom input:focus{border-color:var(--signal);outline:none}
-.bidi-custom button{border:1px solid var(--line);padding:.6rem 1.25rem;font-weight:700;font-size:.94rem;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
-.bidi-custom button:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
-
-/* ---------- skills marquee ---------- */
-.skills{padding-block:6rem 7rem;border-top:1px solid var(--line)}
-.skills .mono{color:var(--signal);display:block;margin-bottom:2.4rem}
-.skill-row{overflow:hidden;direction:ltr;border-top:1px solid var(--line);height:clamp(5.6rem,11vw,8.6rem);display:flex;align-items:center}
-.skill-row:last-child{border-bottom:1px solid var(--line)}
-.skill-track{display:flex;width:max-content;will-change:transform;align-items:center}
-.skill-set{display:flex;flex:none;align-items:center}
-.skill-item{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.2rem,6.5vw,5rem);line-height:1.15;
-  padding-inline:1.6rem;white-space:nowrap;display:flex;align-items:center;gap:3.2rem;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.skill-item.solid{color:var(--ink);-webkit-text-stroke:0}
-.skill-item::after{content:"";width:11px;height:11px;background:var(--signal);flex:none}
-.skill-item.ar{font-family:var(--arabic);font-weight:900;text-transform:none;color:var(--ink);-webkit-text-stroke:0;letter-spacing:0!important}
-
-/* ---------- journey ---------- */
-.journey{padding-block:7rem}
-.journey h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.6rem,8vw,6.5rem);line-height:.98}
-[dir="rtl"] .journey h2{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.35}
-.j-track{position:relative;margin-top:4.5rem;--j-pad:42px;padding-inline-start:var(--j-pad)}
-.j-line{position:absolute;inset-inline-start:5px;top:10px;bottom:6px;width:2px;background:var(--line);z-index:0}
-.j-line i{display:block;width:100%;height:100%;background:var(--signal);transform-origin:top;transform:scaleY(0)}
-.j-stop{position:relative;padding-bottom:4.2rem;max-width:40em;z-index:1}
-.j-stop:last-child{padding-bottom:0}
-.j-stop::before{content:"";position:absolute;inset-inline-start:calc(var(--j-pad) * -1);top:4px;width:12px;height:12px;background:var(--black);border:2px solid var(--signal)}
-[dir="rtl"] .j-line{top:12px}
-[dir="rtl"] .j-stop::before{top:6px}
-.j-stop .where{color:var(--signal)}
-.j-stop h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-top:.4rem}
-[dir="rtl"] .j-stop h3{font-family:var(--arabic);font-weight:800;text-transform:none;line-height:1.45}
-.j-stop p{color:var(--dim);margin-top:.5rem;max-width:34em}
-
-/* ---------- earlier ---------- */
-.earlier{border-top:1px solid var(--line);padding-block:3.5rem}
-.earlier .mono{color:var(--dim);display:block;margin-bottom:1.4rem}
-.earlier ul{list-style:none}
-.earlier li{display:flex;flex-wrap:wrap;gap:.3rem 2rem;justify-content:space-between;border-top:1px solid var(--line);padding-block:1rem}
-.earlier li:last-child{border-bottom:1px solid var(--line)}
-.earlier b{font-family:var(--mono);font-weight:500;font-size:.95rem;direction:ltr}
-.earlier span{color:var(--dim)}
-
-/* ---------- contact ---------- */
-.contact{padding-block:8rem 3rem;border-top:1px solid var(--line);overflow:hidden}
-.contact .contact-top{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
-.contact .mono{color:var(--signal)}
-.contact h2{margin-top:1rem;line-height:.98}
-.contact .big-line{display:block;font-family:var(--display);text-transform:uppercase;font-size:clamp(3.2rem,12vw,11rem)}
-.contact .big-line.outline{color:transparent;-webkit-text-stroke:2px var(--ink);transition:color .45s}
-.contact .big-line.signal{color:var(--signal)}
-.contact:hover .big-line.outline{color:var(--ink)}
-[dir="rtl"] .contact .big-line{font-family:var(--arabic);font-weight:900;text-transform:none;line-height:1.35;font-size:clamp(2.9rem,10vw,9rem)}
-[dir="rtl"] .contact .big-line.outline{-webkit-text-stroke:0;color:var(--ink)}
-.contact p{color:var(--dim);max-width:34em;margin-top:1.6rem;font-size:1.05rem}
-.contact-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
-.magnet{display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line);padding:1.05rem 1.9rem;
-  font-weight:700;font-size:1.05rem;position:relative;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s;will-change:transform}
-.magnet::before{content:"";position:absolute;inset:0;background:var(--signal);transform:translateY(101%);transition:transform .38s cubic-bezier(.65,0,.35,1);z-index:-1}
-.magnet:hover{color:var(--black);border-color:var(--signal)}
-.magnet:hover::before{transform:translateY(0)}
-.magnet-copy{border-color:rgba(255,77,0,.45)}
-.magnet-copy.copied{border-color:var(--ok);color:var(--ok)}
-.magnet-copy.copied:hover{color:var(--black);border-color:var(--ok)}
-.magnet-copy.copied::before{background:var(--ok)}
-@media(max-width:640px){.magnet{padding:.9rem 1.2rem;font-size:.94rem;max-width:100%;overflow-wrap:anywhere}}
-footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--dim)}
-.foot{display:flex;flex-wrap:wrap;gap:.8rem 2.5rem;justify-content:space-between;align-items:center}
-.foot a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;color:var(--ink)}
-.foot a:hover{color:var(--signal)}
-
-@media (prefers-reduced-motion: reduce){
-  .scroll-cue .track i,.avail .avail-dot::after{animation:none}
-  #loader{display:none}
-  #cursor{display:none!important}
-  .manifesto{min-height:auto}
-  .manifesto-sticky{position:relative;top:auto;min-height:70svh}
-  .mani-text .w{opacity:1}
-}
-
-@media print{
-  @page{margin:1.2cm}
-  body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45}
-  header,#loader,#wipe,#cursor,.marquee,.scroll-cue,.hero-actions,.bidi-controls,.bidi-presets,.bidi-custom,.p-btn,.magnet-copy,.case-dialog,.mobile-nav,.skip-link{display:none!important}
-  .hero,.manifesto,.manifesto-sticky,.panel,.bidi{min-height:auto!important;position:static!important;padding-block:1.2rem!important}
-  .hero::before,.p-scrim{display:none!important}
-  .mani-text .w{opacity:1!important}
-  .panel{background:#fff!important;color:#111!important;border:1px solid #ccc!important;margin-bottom:.9rem;page-break-inside:avoid}
-  .panel-in{display:block!important;padding:1rem!important}
-  .p-mock{display:none!important}
-  .p-sub,.p-index em,.mono,.j-stop .where,.contact .big-line.signal,.h-line2 .h-inner{color:#c93d00!important}
-  .contact .big-line.outline,.skill-item{-webkit-text-stroke:0!important;color:#111!important}
-  .skills{padding-block:1rem!important}.skill-row{height:auto!important;border:none!important}
-  .j-line{display:none!important}.j-stop{padding-bottom:1rem!important;padding-inline-start:0!important}
-  .j-track{padding-inline-start:0!important;margin-top:1.2rem!important}.j-stop::before{display:none!important}
-  .contact{padding-block:1.5rem!important}
-  a::after{content:""}
-  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;color:#555}
-}
-</style>
-<noscript><style>html.lang-ar body>*:not(#loader){visibility:visible}#loader{display:none}.mani-text .w{opacity:1}</style></noscript>
+<script src="/assets/boot.js?v=20261226"></script>
+<script defer src="/assets/data.js?v=20261226"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/assets/vendor/Flip.min.js"></script>
+<script defer src="/assets/vendor/lenis.min.js"></script>
+<script defer src="/assets/app.js?v=20261226"></script>
 </head>
 <body>
 
@@ -599,7 +144,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
   <div class="l-name"><span class="only-en">Sakhr</span><span class="only-ar ar-txt">صخر</span><span class="dot">.</span></div>
   <div>
     <div class="l-bottom">
-      <span class="mono" style="color:var(--dim)"><span class="only-en">Arabic-first software</span><span class="only-ar ar-txt">برمجيات عربية أولاً</span></span>
+      <span class="mono dim-txt"><span class="only-en">Arabic-first software</span><span class="only-ar ar-txt">برمجيات عربية أولاً</span></span>
       <span class="l-count" id="loadCount">0</span>
     </div>
     <div class="l-bar"><i id="loadBar"></i></div>
@@ -617,6 +162,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
       <a href="#work" data-nav="work" data-hover data-i18n="navWork">Work</a>
       <a href="#direction" data-nav="direction" data-hover data-i18n="navDir">Direction</a>
       <a href="#journey" data-nav="journey" data-hover data-i18n="navJourney">Journey</a>
+      <a href="#services" data-nav="services" data-hover data-i18n="navServices">Services</a>
       <a href="#contact" data-nav="contact" data-hover data-i18n="navContact">Contact</a>
     </nav>
     <span class="idx mono" id="secIdx">00 — Intro</span>
@@ -634,7 +180,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
   <a href="#work" data-nav="work"><span data-i18n="navWork">Work</span><span class="m-num">02</span></a>
   <a href="#direction" data-nav="direction"><span data-i18n="navDir">Direction</span><span class="m-num">03</span></a>
   <a href="#journey" data-nav="journey"><span data-i18n="navJourney">Journey</span><span class="m-num">05</span></a>
-  <a href="#contact" data-nav="contact"><span data-i18n="navContact">Contact</span><span class="m-num">06</span></a>
+  <a href="#services" data-nav="services"><span data-i18n="navServices">Services</span><span class="m-num">06</span></a>
+  <a href="#contact" data-nav="contact"><span data-i18n="navContact">Contact</span><span class="m-num">07</span></a>
 </nav>
 
 <main id="top">
@@ -674,7 +221,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
     <div class="manifesto-sticky">
       <div class="wrap">
         <span class="mono" data-i18n="maniTag">01 — The point</span>
-        <p class="mani-text" id="maniText"></p>
+        <p class="mani-text" id="maniText">Most software treats <span class="w hl">Arabic</span> as a translation. I build it as the <span class="w hl">original</span> — <span class="w hl">direction,</span> <span class="w hl">alignment,</span> and all.</p>
       </div>
     </div>
   </section>
@@ -701,7 +248,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" lang="en" dir="ltr">SwiftUI · SwiftData · Gemini · iOS</span>
               <button type="button" class="p-btn" data-case="musaidi" data-hover aria-label="Musaidi case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://github.com/sakrfaisal/musaidi" target="_blank" rel="noopener" data-hover data-aria-en="Musaidi on GitHub" data-aria-ar="مساعدي على GitHub">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/musaidi/releases/tag/v1.4.8" target="_blank" rel="noopener" data-hover data-aria-en="Release v1.4.8 — Musaidi" data-aria-ar="إصدار 1.4.8 — مساعدي"><span data-i18n="releaseLabel">Release v1.4.8</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/musaidi" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Musaidi" data-aria-ar="GitHub — مساعدي">GitHub <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
@@ -710,7 +258,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
               <line class="mock-dim draw" x1="82" y1="24" x2="118" y2="24"/>
               <text class="mock-ar fade-el" x="148" y="66" text-anchor="end" data-en="Musaidi" data-ar="مساعدي">Musaidi</text>
               <circle class="mock-fill fade-el" cx="100" cy="128" r="26"/>
-              <rect class="fade-el" x="96" y="114" width="8" height="20" rx="4" style="fill:var(--signal)"/>
+              <rect class="fade-el svg-signal-fill" x="96" y="114" width="8" height="20" rx="4"/>
               <path class="mock-line draw" d="M84 132 a16 16 0 0 0 32 0 M100 148 v10"/>
               <g class="fade-el">
                 <rect class="mock-dim" x="52" y="196" width="96" height="34" rx="8"/>
@@ -747,7 +295,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" lang="en" dir="ltr">Swift · macOS · Unicode BiDi</span>
               <button type="button" class="p-btn" data-case="bidifix" data-hover aria-label="BidiFix case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://github.com/sakrfaisal/BidiFix" target="_blank" rel="noopener" data-hover data-aria-en="BidiFix on GitHub" data-aria-ar="BidiFix على GitHub">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0" target="_blank" rel="noopener" data-hover data-aria-en="Download v1.1.0 — BidiFix" data-aria-ar="تنزيل 1.1.0 — BidiFix"><span data-i18n="downloadLabel">Download v1.1.0</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/BidiFix" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — BidiFix" data-aria-ar="GitHub — BidiFix">GitHub <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
@@ -756,14 +305,14 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
               <line class="mock-dim draw" x1="8" y1="40" x2="352" y2="40"/>
               <circle class="mock-dim fade-el" cx="28" cy="24" r="5"/><circle class="mock-dim fade-el" cx="48" cy="24" r="5"/>
               <rect class="mock-fill fade-el" x="300" y="14" width="38" height="20"/>
-              <text class="mock-text fade-el" x="310" y="28" style="fill:#0a0a0a">⇄</text>
+              <text class="mock-text fade-el svg-dark-fill" x="310" y="28">⇄</text>
               <text class="mock-ar fade-el" x="330" y="92" text-anchor="end" data-en="Meeting" data-ar="اجتماع">Meeting</text>
-              <text class="mock-text fade-el" x="30" y="92" style="font-size:15px;fill:var(--signal)" data-en="Monday 10:00" data-ar="&#x2067;الاثنين 10:00&#x2069;">Monday 10:00</text>
+              <text class="mock-text fade-el svg-fs-15-signal" x="30" y="92" data-en="Monday 10:00" data-ar="&#x2067;الاثنين 10:00&#x2069;">Monday 10:00</text>
               <line class="mock-dim draw" x1="30" y1="116" x2="330" y2="116"/>
               <text class="mock-ar fade-el" x="330" y="156" text-anchor="end" data-en="Version" data-ar="النسخة">Version</text>
-              <text class="mock-text fade-el" x="30" y="156" style="font-size:15px;fill:var(--signal)">2.0</text>
+              <text class="mock-text fade-el svg-fs-15-signal" x="30" y="156">2.0</text>
               <text class="mock-ar fade-el" x="330" y="196" text-anchor="end" data-en="Ready to ship" data-ar="جاهزة للإطلاق">Ready to ship</text>
-              <path class="mock-line draw" d="M30 222 h300 M318 214 l12 8 l-12 8" style="stroke:var(--signal)"/>
+              <path class="mock-line draw svg-signal-stroke" d="M30 222 h300 M318 214 l12 8 l-12 8"/>
             </svg>
           </div>
         </div>
@@ -784,46 +333,46 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" lang="en" dir="ltr">JavaScript · Vite · pdf-lib · Cloudflare Workers</span>
               <button type="button" class="p-btn" data-case="parcelpair" data-hover aria-label="ParcelPair case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://app.parcelpair.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open ParcelPair live" data-aria-ar="فتح ParcelPair"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
-              <a class="p-link" href="https://github.com/sakrfaisal/parcel-pair" target="_blank" rel="noopener" data-hover data-aria-en="ParcelPair on GitHub" data-aria-ar="ParcelPair على GitHub">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://app.parcelpair.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — ParcelPair" data-aria-ar="افتح الموقع — ParcelPair"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/parcel-pair" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — ParcelPair" data-aria-ar="GitHub — ParcelPair">GitHub <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
             <svg viewBox="0 0 360 280">
               <rect class="mock-line draw" x="16" y="14" width="328" height="218"/>
-              <line class="mock-line draw" x1="180" y1="8" x2="180" y2="238" style="stroke:var(--signal);stroke-dasharray:6 5"/>
-              <text class="mock-text fade-el" x="32" y="42" style="fill:var(--signal)" data-en="4×6 LABEL" data-ar="&#x2067;ملصق 4×6&#x2069;">4×6 LABEL</text>
+              <line class="mock-line draw svg-dashed" x1="180" y1="8" x2="180" y2="238"/>
+              <text class="mock-text fade-el svg-signal-fill" x="32" y="42" data-en="4×6 LABEL" data-ar="&#x2067;ملصق 4×6&#x2069;">4×6 LABEL</text>
               <line class="mock-dim draw" x1="32" y1="58" x2="156" y2="58"/>
               <line class="mock-dim draw" x1="32" y1="74" x2="128" y2="74"/>
               <line class="mock-dim draw" x1="32" y1="88" x2="144" y2="88"/>
               <line class="mock-dim draw" x1="32" y1="102" x2="108" y2="102"/>
               <g class="fade-el">
-                <line class="mock-line" x1="34" y1="126" x2="34" y2="178" style="stroke-width:3"/>
-                <line class="mock-line" x1="42" y1="126" x2="42" y2="178" style="stroke-width:1.5"/>
-                <line class="mock-line" x1="49" y1="126" x2="49" y2="178" style="stroke-width:4"/>
-                <line class="mock-line" x1="58" y1="126" x2="58" y2="178" style="stroke-width:1.5"/>
-                <line class="mock-line" x1="65" y1="126" x2="65" y2="178" style="stroke-width:2.5"/>
-                <line class="mock-line" x1="74" y1="126" x2="74" y2="178" style="stroke-width:4"/>
-                <line class="mock-line" x1="84" y1="126" x2="84" y2="178" style="stroke-width:1.5"/>
-                <line class="mock-line" x1="91" y1="126" x2="91" y2="178" style="stroke-width:3"/>
-                <line class="mock-line" x1="100" y1="126" x2="100" y2="178" style="stroke-width:1.5"/>
-                <line class="mock-line" x1="108" y1="126" x2="108" y2="178" style="stroke-width:4"/>
-                <line class="mock-line" x1="118" y1="126" x2="118" y2="178" style="stroke-width:2"/>
-                <line class="mock-line" x1="126" y1="126" x2="126" y2="178" style="stroke-width:3.5"/>
-                <line class="mock-line" x1="136" y1="126" x2="136" y2="178" style="stroke-width:1.5"/>
-                <line class="mock-line" x1="143" y1="126" x2="143" y2="178" style="stroke-width:3"/>
-                <line class="mock-line" x1="152" y1="126" x2="152" y2="178" style="stroke-width:2"/>
+                <line class="mock-line svg-sw-3" x1="34" y1="126" x2="34" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="42" y1="126" x2="42" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="49" y1="126" x2="49" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="58" y1="126" x2="58" y2="178"/>
+                <line class="mock-line svg-sw-25" x1="65" y1="126" x2="65" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="74" y1="126" x2="74" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="84" y1="126" x2="84" y2="178"/>
+                <line class="mock-line svg-sw-3" x1="91" y1="126" x2="91" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="100" y1="126" x2="100" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="108" y1="126" x2="108" y2="178"/>
+                <line class="mock-line svg-sw-2" x1="118" y1="126" x2="118" y2="178"/>
+                <line class="mock-line svg-sw-35" x1="126" y1="126" x2="126" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="136" y1="126" x2="136" y2="178"/>
+                <line class="mock-line svg-sw-3" x1="143" y1="126" x2="143" y2="178"/>
+                <line class="mock-line svg-sw-2" x1="152" y1="126" x2="152" y2="178"/>
               </g>
               <line class="mock-dim draw" x1="48" y1="194" x2="140" y2="194"/>
               <rect class="mock-fill fade-el" x="200" y="28" width="46" height="20" rx="2"/>
-              <text class="mock-text fade-el" x="223" y="42" text-anchor="middle" style="fill:#0a0a0a;font-weight:500">#1/N</text>
+              <text class="mock-text fade-el svg-dark-badge" x="223" y="42" text-anchor="middle">#1/N</text>
               <line class="mock-dim draw" x1="200" y1="64" x2="324" y2="64"/>
               <line class="mock-dim draw" x1="200" y1="90" x2="306" y2="90"/>
               <line class="mock-dim draw" x1="200" y1="106" x2="280" y2="106"/>
               <line class="mock-dim draw" x1="200" y1="132" x2="314" y2="132"/>
               <line class="mock-dim draw" x1="200" y1="148" x2="268" y2="148"/>
               <line class="mock-dim draw" x1="200" y1="174" x2="324" y2="174"/>
-              <line class="mock-line draw" x1="256" y1="194" x2="324" y2="194" style="stroke:var(--signal)"/>
+              <line class="mock-line draw svg-signal-stroke" x1="256" y1="194" x2="324" y2="194"/>
               <text class="mock-text fade-el" x="180" y="264" text-anchor="middle" data-en="LOCAL · ZERO UPLOAD" data-ar="&#x2067;محلي · بلا رفع&#x2069;">LOCAL · ZERO UPLOAD</text>
             </svg>
           </div>
@@ -845,8 +394,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" lang="en" dir="ltr">TypeScript · Vite · sql.js WASM · Cloudflare Workers</span>
               <button type="button" class="p-btn" data-case="ankitoolbox" data-hover aria-label="Anki Toolbox case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://app.ankitoolbox.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open Anki Toolbox live" data-aria-ar="فتح Anki Toolbox"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
-              <a class="p-link" href="https://github.com/sakrfaisal/anki-toolbox" target="_blank" rel="noopener" data-hover data-aria-en="Anki Toolbox on GitHub" data-aria-ar="Anki Toolbox على GitHub">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://app.ankitoolbox.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Anki Toolbox" data-aria-ar="افتح الموقع — Anki Toolbox"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/anki-toolbox" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Anki Toolbox" data-aria-ar="GitHub — Anki Toolbox">GitHub <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
@@ -854,7 +403,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
               <rect class="mock-line draw" x="12" y="12" width="336" height="256"/>
               <line class="mock-dim draw" x1="12" y1="48" x2="348" y2="48"/>
               <rect class="mock-fill fade-el" x="26" y="20" width="60" height="20" rx="2"/>
-              <text class="mock-text fade-el" x="56" y="34" text-anchor="middle" style="fill:#0a0a0a;font-weight:500">.APKG</text>
+              <text class="mock-text fade-el svg-dark-badge" x="56" y="34" text-anchor="middle">.APKG</text>
               <text class="mock-text fade-el" x="334" y="34" text-anchor="end" data-en="WASM · LOCAL" data-ar="&#x2067;محلي · WASM&#x2069;">WASM · LOCAL</text>
               <g class="fade-el">
                 <rect class="mock-dim" x="26" y="64" width="146" height="72"/>
@@ -877,7 +426,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
                 <line class="mock-dim" x1="210" y1="200" x2="312" y2="200"/>
               </g>
               <line class="mock-dim draw" x1="12" y1="236" x2="348" y2="236"/>
-              <text class="mock-text fade-el" x="180" y="256" text-anchor="middle" style="fill:var(--signal)" data-en="ANKI21B · FSRS SAFE" data-ar="&#x2067;يحفظ جدولة FSRS&#x2069;">ANKI21B · FSRS SAFE</text>
+              <text class="mock-text fade-el svg-signal-fill" x="180" y="256" text-anchor="middle" data-en="ANKI21B · FSRS SAFE" data-ar="&#x2067;يحفظ جدولة FSRS&#x2069;">ANKI21B · FSRS SAFE</text>
             </svg>
           </div>
         </div>
@@ -898,21 +447,21 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" lang="en" dir="ltr">React · TypeScript · RTL · Cloudflare Workers</span>
               <button type="button" class="p-btn" data-case="afaq" data-hover aria-label="Afaq Studio case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://web.afaq-studio.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open Afaq Studio live" data-aria-ar="فتح موقع آفاق"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://web.afaq-studio.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Afaq Studio" data-aria-ar="افتح الموقع — استوديو آفاق"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
             <svg viewBox="0 0 340 300">
               <rect class="mock-dim draw" x="62" y="24" width="224" height="196" transform="rotate(-4 174 122)"/>
               <rect class="mock-dim draw" x="56" y="34" width="234" height="196" transform="rotate(3 173 132)"/>
-              <rect class="mock-line draw" x="44" y="48" width="252" height="196" style="fill:var(--panel4)"/>
+              <rect class="mock-line draw svg-panel4-fill" x="44" y="48" width="252" height="196"/>
               <path class="mock-line draw" d="M44 48 L170 140 L296 48"/>
               <circle class="mock-fill fade-el" cx="170" cy="140" r="18"/>
-              <circle class="fade-el" cx="170" cy="140" r="12" fill="none" stroke="#0a0a0a" stroke-width="1.4"/>
-              <text class="mock-ar fade-el" x="170" y="196" text-anchor="middle" style="font-size:20px" data-en="AFAQ" data-ar="آفاق">AFAQ</text>
+              <circle class="fade-el svg-ring-inner" cx="170" cy="140" r="12"/>
+              <text class="mock-ar fade-el svg-fs-20" x="170" y="196" text-anchor="middle" data-en="AFAQ" data-ar="آفاق">AFAQ</text>
               <line class="mock-dim draw" x1="96" y1="214" x2="244" y2="214"/>
               <line class="mock-dim draw" x1="126" y1="224" x2="214" y2="224"/>
-              <text class="mock-text fade-el" x="170" y="276" text-anchor="middle" style="fill:var(--signal)" data-en="RTL · HANDMADE SHOWCASE" data-ar="معرض عربي يدوي">RTL · HANDMADE SHOWCASE</text>
+              <text class="mock-text fade-el svg-signal-fill" x="170" y="276" text-anchor="middle" data-en="RTL · HANDMADE SHOWCASE" data-ar="معرض عربي يدوي">RTL · HANDMADE SHOWCASE</text>
             </svg>
           </div>
         </div>
@@ -933,8 +482,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
             <div class="p-foot">
               <span class="p-stack mono" data-i18n="turkStack">Web · Arabic-first UX · Education</span>
               <button type="button" class="p-btn" data-case="turkish" data-hover aria-label="Turkish Study Notebook case study"><span data-i18n="caseBtn">Case study +</span></button>
-              <a class="p-link" href="https://turkish-course-sums.vercel.app/" target="_blank" rel="noopener" data-hover data-aria-en="Open Turkish Study Notebook live" data-aria-ar="فتح دفتر التركية"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
-              <a class="p-link" href="https://github.com/sakrfaisal/turkish-course-sums" target="_blank" rel="noopener" data-hover data-aria-en="Turkish Study Notebook on GitHub" data-aria-ar="دفتر التركية على GitHub">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://turkish-course-sums.vercel.app/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Turkish Study Notebook" data-aria-ar="افتح الموقع — دفتر التركية"><span data-i18n="openLive">Open live</span> <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/turkish-course-sums" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Turkish Study Notebook" data-aria-ar="GitHub — دفتر التركية">GitHub <span class="arr" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="p-mock" aria-hidden="true">
@@ -943,16 +492,16 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
               <line class="mock-dim draw" x1="66" y1="10" x2="66" y2="290"/>
               <circle class="mock-dim fade-el" cx="48" cy="52" r="7"/><circle class="mock-dim fade-el" cx="48" cy="110" r="7"/>
               <circle class="mock-dim fade-el" cx="48" cy="168" r="7"/><circle class="mock-dim fade-el" cx="48" cy="226" r="7"/>
-              <text class="mock-text fade-el" x="86" y="60" style="font-size:16px">Merhaba</text>
+              <text class="mock-text fade-el svg-fs-16" x="86" y="60">Merhaba</text>
               <text class="mock-ar fade-el" x="292" y="60" text-anchor="end" data-en="Hello" data-ar="مرحباً">Hello</text>
               <line class="mock-dim draw" x1="86" y1="82" x2="292" y2="82"/>
-              <text class="mock-text fade-el" x="86" y="118" style="font-size:13px">Kolay gelsin</text>
+              <text class="mock-text fade-el svg-fs-13" x="86" y="118">Kolay gelsin</text>
               <text class="mock-ar fade-el" x="292" y="118" text-anchor="end" data-en="Good luck" data-ar="بالتوفيق">Good luck</text>
               <line class="mock-dim draw" x1="86" y1="140" x2="292" y2="140"/>
-              <text class="mock-text fade-el" x="86" y="176" style="font-size:16px">Görüşürüz</text>
+              <text class="mock-text fade-el svg-fs-16" x="86" y="176">Görüşürüz</text>
               <text class="mock-ar fade-el" x="292" y="176" text-anchor="end" data-en="See you" data-ar="أراك لاحقاً">See you</text>
               <line class="mock-dim draw" x1="86" y1="198" x2="292" y2="198"/>
-              <text class="mock-text fade-el" x="86" y="248" style="font-size:13px;fill:var(--signal)" data-en="44 LESSONS" data-ar="&#x2067;44 درساً&#x2069;">44 LESSONS</text>
+              <text class="mock-text fade-el svg-fs-13-signal" x="86" y="248" data-en="44 LESSONS" data-ar="&#x2067;44 درساً&#x2069;">44 LESSONS</text>
               <rect class="mock-fill fade-el" x="86" y="260" width="120" height="6"/>
               <rect class="mock-dim fade-el" x="206" y="260" width="86" height="6"/>
             </svg>
@@ -969,7 +518,7 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
     <div class="wrap">
       <span class="mono" data-i18n="bidiTag">03 — The signature</span>
       <h2 data-i18n="bidiTitle">Direction is<br>not a detail.</h2>
-      <p class="sub" data-i18n="bidiSub">One live demo, on purpose: these sentences mix Arabic and English the way real messages do — and start broken. Pick an example, type your own, and watch the words physically move to where they belong.</p>
+      <p class="sub" data-i18n="bidiSub">One live demo, on purpose: these sentences mix Arabic and English the way real messages do — and start broken. Pick an example, type your own, watch the words move back into place, and copy the Unicode-fixed result.</p>
       <div class="bidi-presets" role="group" aria-label="Examples">
         <button type="button" class="bidi-preset active" data-preset="message" data-hover data-i18n="presetMsg">Message</button>
         <button type="button" class="bidi-preset" data-preset="appui" data-hover data-i18n="presetApp">App UI</button>
@@ -981,8 +530,14 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
       </div>
       <div class="bidi-controls">
         <button id="bidiBtn" type="button" data-hover><span id="bidiBtnTxt">Fix it</span><span aria-hidden="true">⇄</span></button>
+        <button id="bidiCopyBtn" type="button" class="bidi-copy-btn" data-hover><span id="bidiCopyTxt" data-i18n="bidiCopy">Copy fixed text</span></button>
         <span id="bidiState" class="mono" aria-live="polite"></span>
+        <span id="bidiCopyStatus" class="visually-hidden" aria-live="polite"></span>
       </div>
+      <p class="bidi-cta">
+        <span data-i18n="bidiCtaLead">Hit this bug every day on macOS?</span>
+        <a href="https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0" target="_blank" rel="noopener" data-hover><span data-i18n="bidiCtaLink">Download BidiFix v1.1.0</span> <span class="arr" aria-hidden="true">↗</span></a>
+      </p>
       <form class="bidi-custom" id="bidiCustomForm">
         <label class="visually-hidden" for="bidiCustomInput" data-i18n="bidiInputLabel">Try your own mixed Arabic and English sentence</label>
         <input id="bidiCustomInput" type="text" maxlength="140" autocomplete="off" placeholder="Try your own mixed Arabic &amp; English sentence..." />
@@ -1001,8 +556,8 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
   <!-- JOURNEY -->
   <section id="journey" class="journey" data-sec="05" data-sec-en="Journey" data-sec-ar="الرحلة">
     <div class="wrap">
-      <span class="mono" style="color:var(--signal)" data-i18n="journeyTag">05 — Journey</span>
-      <h2 style="margin-top:1rem" data-i18n="journeyTitle">Three countries.<br>One direction.</h2>
+      <span class="mono signal-txt" data-i18n="journeyTag">05 — Journey</span>
+      <h2 class="mt-1" data-i18n="journeyTitle">Three countries.<br>One direction.</h2>
       <div class="j-track">
         <div class="j-line"><i id="jLineFill"></i></div>
         <div class="j-stop">
@@ -1029,23 +584,82 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
     </div>
   </section>
 
-  <!-- EARLIER -->
+  <!-- SERVICES -->
+  <section id="services" class="services" data-sec="06" data-sec-en="Services" data-sec-ar="الخدمات">
+    <div class="wrap">
+      <div class="services-head">
+        <div>
+          <span class="mono signal-txt" data-i18n="srvTag">06 — Services</span>
+          <h2 data-i18n="srvTitle">What I build<br>for clients.</h2>
+        </div>
+        <p class="sub" data-i18n="srvSub">Focused engagements where Arabic-first craftsmanship, fast delivery, and privacy-respecting engineering matter.</p>
+      </div>
+      <div class="srv-grid">
+        <article class="srv-card">
+          <span class="srv-num">01</span>
+          <h3 data-i18n="srv1Title">RTL &amp; Bilingual Websites</h3>
+          <p data-i18n="srv1Desc">High-speed Arabic and EN/AR websites engineered natively right-to-left — editorial typography, connected glyphs, strong SEO, and zero layout shifts.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">02</span>
+          <h3 data-i18n="srv2Title">Local-First Web Tools &amp; PWAs</h3>
+          <p data-i18n="srv2Desc">Browser-based utilities, PDF/data processors, and WASM workbenches that run privately on the user's device with zero server uploads.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">03</span>
+          <h3 data-i18n="srv3Title">Native iOS &amp; macOS Apps</h3>
+          <p data-i18n="srv3Desc">Swift and SwiftUI apps built for Apple Silicon and iPhone — menu bar utilities, offline-first SwiftData workflows, and AI-assisted capture.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">04</span>
+          <h3 data-i18n="srv4Title">RTL &amp; BiDi Audits</h3>
+          <p data-i18n="srv4Desc">Diagnosing and fixing broken mixed Arabic/English layouts, flipped icons, letter-spacing bugs, and Unicode bidirectional ordering across web and native apps.</p>
+        </article>
+      </div>
+      <div class="srv-cta">
+        <span data-i18n="srvCtaNote">Have a scope in mind? Send a short note in Arabic, English, or Turkish.</span>
+        <a class="btn-primary" href="#contact" data-hover data-i18n="srvCtaBtn">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLIER ARCHIVE -->
   <section class="earlier">
     <div class="wrap">
-      <span class="mono" data-i18n="earlierTag">Earlier web work</span>
+      <span class="mono" data-i18n="earlierTag">Earlier web archive</span>
       <ul>
-        <li><b lang="en">github-profile-master</b><span data-i18n="earlier1">React / TypeScript profile explorer</span></li>
-        <li><b lang="en">space-tourism-website</b><span data-i18n="earlier2">Multi-page site, layout craft</span></li>
-        <li><b lang="en">url-shortener-landing-page</b><span data-i18n="earlier3">Landing page, working shortener UI</span></li>
+        <li>
+          <div class="e-main"><b lang="en">github-profile-master</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier1">React / TypeScript profile explorer</span>
+          <div class="e-links">
+            <a href="https://github.com/sakrfaisal/github-profile-master" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — github-profile-master" data-aria-ar="GitHub — github-profile-master">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="e-main"><b lang="en">space-tourism-website</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier2">Multi-page site, layout craft</span>
+          <div class="e-links">
+            <a href="https://sakrfaisal.github.io/space-tourism-website/" target="_blank" rel="noopener" data-hover data-aria-en="Live — space-tourism-website" data-aria-ar="معاينة — space-tourism-website"><span data-i18n="liveShort">Live</span> <span class="arr" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sakrfaisal/space-tourism-website" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — space-tourism-website" data-aria-ar="GitHub — space-tourism-website">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="e-main"><b lang="en">url-shortener-landing-page</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier3">Landing page, working shortener UI</span>
+          <div class="e-links">
+            <a href="https://sakrfaisal.github.io/url-shortener-landing-page/" target="_blank" rel="noopener" data-hover data-aria-en="Live — url-shortener-landing-page" data-aria-ar="معاينة — url-shortener-landing-page"><span data-i18n="liveShort">Live</span> <span class="arr" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sakrfaisal/url-shortener-landing-page" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — url-shortener-landing-page" data-aria-ar="GitHub — url-shortener-landing-page">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="contact" data-sec="06" data-sec-en="Contact" data-sec-ar="تواصل">
+  <section id="contact" class="contact" data-sec="07" data-sec-en="Contact" data-sec-ar="تواصل">
     <div class="wrap">
       <div class="contact-top">
-        <span class="mono" data-i18n="contactTag">06 — Contact</span>
+        <span class="mono" data-i18n="contactTag">07 — Contact</span>
         <div class="avail"><span class="avail-dot" aria-hidden="true"></span><span class="mono" data-i18n="availText">Available for freelance &amp; collaborations</span></div>
       </div>
       <h2>
@@ -1054,11 +668,12 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
       </h2>
       <p data-i18n="contactSub">An Arabic product idea, a direction bug ruining your day, or circuits and Swift — write in Arabic, English, or your best Turkish.</p>
       <div class="contact-links">
-        <a class="magnet" href="mailto:alhetar.sakhr@gmail.com" data-hover><span data-i18n="lblEmail">Email</span> · <span dir="ltr" lang="en">alhetar.sakhr@gmail.com</span> <span aria-hidden="true">↗</span></a>
+        <a class="magnet" href="mailto:alhetar.sakhr@gmail.com" data-hover><span data-i18n="lblEmail">Email</span> · <span dir="ltr" lang="en">alhetar.sakhr@gmail.com</span> <span class="arr" aria-hidden="true">↗</span></a>
         <button type="button" class="magnet magnet-copy" id="copyEmailBtn" data-hover><span id="copyEmailTxt" data-i18n="copyEmail">Copy email</span></button>
         <span class="visually-hidden" id="copyStatus" aria-live="polite"></span>
-        <a class="magnet" href="https://github.com/sakrfaisal" target="_blank" rel="noopener" data-hover><span data-i18n="lblGithub">GitHub</span> · <span dir="ltr" lang="en">@sakrfaisal</span> <span aria-hidden="true">↗</span></a>
-        <a class="magnet" href="https://x.com/dev_sakhr" target="_blank" rel="noopener" data-hover><span data-i18n="lblX">X</span> · <span dir="ltr" lang="en">@dev_sakhr</span> <span aria-hidden="true">↗</span></a>
+        <a class="magnet" href="https://github.com/sakrfaisal" target="_blank" rel="noopener" data-hover><span data-i18n="lblGithub">GitHub</span> · <span dir="ltr" lang="en">@sakrfaisal</span> <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="magnet" href="https://x.com/dev_sakhr" target="_blank" rel="noopener" data-hover><span data-i18n="lblX">X</span> · <span dir="ltr" lang="en">@dev_sakhr</span> <span class="arr" aria-hidden="true">↗</span></a>
+        <button type="button" class="magnet magnet-print" id="printPortfolioBtn" data-hover><span data-i18n="printBtn">Save as PDF / Print</span></button>
       </div>
     </div>
   </section>
@@ -1081,10 +696,12 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
       <p class="cd-sub" id="caseSub"></p>
     </div>
     <form method="dialog">
-      <button type="submit" class="cd-close" value="close" id="caseCloseBtn" aria-label="Close">×</button>
+      <button type="submit" class="cd-close" value="close" id="caseCloseBtn" aria-label="Close case study">×</button>
     </form>
   </div>
-  <div class="cd-body" data-lenis-prevent>
+  <div class="cd-body" tabindex="0" data-lenis-prevent>
+    <div class="cd-stats" id="caseStats"></div>
+    <div class="cd-media" id="caseMedia" hidden></div>
     <section class="cd-section">
       <h2 data-i18n="cdProblemHead">The problem</h2>
       <p id="caseProblem"></p>
@@ -1103,1060 +720,12 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 2.4rem;color:var(--
     </section>
   </div>
   <div class="cd-foot">
-    <button type="button" class="cd-nav-btn" id="casePrevBtn">← <span data-i18n="cdPrev">Previous</span></button>
-    <button type="button" class="cd-nav-btn" id="caseNextBtn"><span data-i18n="cdNext">Next</span> →</button>
+    <button type="button" class="cd-nav-btn" id="casePrevBtn"><span id="casePrevArr" aria-hidden="true">←</span> <span data-i18n="cdPrev">Previous</span></button>
+    <button type="button" class="cd-copy-btn" id="caseCopyLinkBtn"><span id="caseCopyLinkTxt" data-i18n="cdCopyLink">Copy project link</span></button>
+    <span class="visually-hidden" id="caseCopyStatus" aria-live="polite"></span>
+    <button type="button" class="cd-nav-btn" id="caseNextBtn"><span data-i18n="cdNext">Next</span> <span id="caseNextArr" aria-hidden="true">→</span></button>
   </div>
 </dialog>
 
-<script src="./assets/vendor/gsap.min.js"></script>
-<script src="./assets/vendor/ScrollTrigger.min.js"></script>
-<script src="./assets/vendor/Flip.min.js"></script>
-<script src="./assets/vendor/lenis.min.js"></script>
-<script>
-"use strict";
-var $ = function(s,r){return (r||document).querySelector(s)};
-var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var finePointerMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
-var finePointer = finePointerMQ.matches;
-var hasGsap = typeof window.gsap !== "undefined";
-if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-if (hasGsap && window.Flip) gsap.registerPlugin(Flip);
-
-/* ================= i18n: each mode is pure, the Bidi lab aside ================= */
-var I18N = {
-en:{
-  skipContent:"Skip to content",
-  navWork:"Work", navDir:"Direction", navJourney:"Journey", navContact:"Contact", menuBtn:"Menu",
-  availText:"Available for freelance & collaborations",
-  heroCtaWork:"Explore work ↓", heroCtaContact:"Get in touch",
-  metaPlace:"Karabük, Türkiye", metaField:"Arabic-first software", metaStudy:"iOS · macOS · Web",
-  rolePre:"I build", scroll:"Scroll",
-  heroSide:"Independent builder shipping native iOS, macOS, and web tools — designed from scratch so Arabic text, layouts, and workflows work the way they should.",
-  maniTag:"01 — The point",
-  workTitle:"Selected<br>work", workCount:"06 shipped — scroll",
-  caseBtn:"Case study +",
-  musaidiName:"Musaidi", musaidiSub:"Your Arabic assistant",
-  musaidiStatus:"Flagship · iPhone · v1.4.8 · Released",
-  musaidiDesc:"Speak Arabic the way you speak to a friend. It comes back as notes, tasks, and reminders — filed, sorted, done.",
-  bidiName:"BidiFix", bidifixSub:"Direction, repaired",
-  bidiStatus:"macOS menu bar · v1.1.0 · Downloadable",
-  bidiDesc:"Arabic meets English and the sentence falls apart. One click in the menu bar puts every word back where it belongs.",
-  parcelName:"ParcelPair", parcelSub:"One PDF. Two clean prints.",
-  parcelStatus:"Web app · PWA · Live now",
-  parcelDesc:"Browser-local vector PDF splitter and cropper for 4×6 thermal shipping labels and packing slips. Zero uploads, crisp barcodes, batch queue.",
-  ankiName:"Anki Toolbox", ankiSub:"Local-first .apkg workbench",
-  ankiStatus:"Web workbench · Live now",
-  ankiDesc:"Edit, inspect, convert, and diff modern and legacy Anki .apkg decks privately in your browser — without touching review history or FSRS scheduling.",
-  afaqName:"Afaq Studio", afaqSub:"Arabic-first handmade invitations showcase",
-  afaqStatus:"Client site · Live now",
-  afaqDesc:"Bespoke RTL showcase website for an Arabic handmade digital-invitations studio — sealed-envelope intro, interactive card deck, and direct WhatsApp ordering.",
-  turkName:"Turkish Study Notebook", turkSub:"Turkish, explained in Arabic",
-  turkStatus:"Web app · Live now",
-  turkDesc:"Learning Turkish, explained in Arabic — because translating twice is no way to learn. A 44-lesson companion is in development.",
-  openLive:"Open live", turkStack:"Web · Arabic-first UX · Education",
-  bidiTag:"03 — The signature", bidiTitle:"Direction is<br>not a detail.",
-  bidiSub:"One live demo, on purpose: these sentences mix Arabic and English the way real messages do — and start broken. Pick an example, type your own, and watch the words physically move to where they belong.",
-  bidiDemoTag:"Live demo — mixed-direction text",
-  presetMsg:"Message", presetApp:"App UI", presetProp:"Proposal",
-  bidiInputLabel:"Try your own mixed Arabic and English sentence",
-  bidiPlaceholder:"Try your own mixed Arabic & English sentence...",
-  bidiApply:"Test sentence",
-  skillsTag:"04 — Toolkit",
-  journeyTag:"05 — Journey", journeyTitle:"Three countries.<br>One direction.",
-  j1Where:"Yemen — roots", j1Title:"Arabic is home",
-  j1Desc:"The language I think, joke, and dream in. That's why broken Arabic software bothers me enough to fix it.",
-  j2Where:"Saudi Arabia — growing up", j2Title:"Self-taught on the web",
-  j2Desc:"HTML to React to TypeScript, building sites and tools, learning how products actually ship.",
-  j3Where:"Karabük, Türkiye — now", j3Title:"University, Turkish, Swift",
-  j3Desc:"Learning Turkish at TÖMER, building Arabic-first products, preparing for Electrical & Electronics Engineering.",
-  j4Where:"Next", j4Title:"Circuits, formally",
-  j4Desc:"EEE at Karabük University — where code meets the physical world. The product line keeps growing meanwhile.",
-  earlierTag:"Earlier web work",
-  earlier1:"React / TypeScript profile explorer", earlier2:"Multi-page site, layout craft", earlier3:"Landing page, working shortener UI",
-  contactTag:"06 — Contact", contactLine1:"Let's talk", contactLine2:"Build something",
-  contactSub:"An Arabic product idea, a direction bug ruining your day, or circuits and Swift — write in Arabic, English, or your best Turkish.",
-  lblEmail:"Email", lblGithub:"GitHub", lblX:"X",
-  copyEmail:"Copy email", copiedEmail:"Copied ✓", copyAnnounce:"Email address copied to clipboard",
-  footName:"Sakhr Alhetar", footPlace:"Karabük, Türkiye", footNote:"One page, two directions", backTop:"Back to top ↑",
-  fixIt:"Fix it", breakIt:"Break it again",
-  stateBroken:"State: <b>broken</b> — forced left-to-right", stateFixed:"State: <b>fixed</b> — true right-to-left",
-  heroLine1:"Sakhr", heroLine2:"Alhetar", logo:"Sakhr", heroAria:"Sakhr Alhetar",
-  docTitle:"Sakhr Alhetar — Portfolio",
-  cdProblemHead:"The problem", cdArchHead:"Engineering & decisions", cdStackHead:"Stack & status", cdLinksHead:"Links",
-  cdPrev:"Previous", cdNext:"Next", cdCloseAria:"Close case study",
-  cdPrivateNote:"In active development — repository is currently private."
-},
-ar:{
-  skipContent:"انتقل إلى المحتوى",
-  navWork:"الأعمال", navDir:"الاتجاه", navJourney:"الرحلة", navContact:"تواصل", menuBtn:"القائمة",
-  availText:"متاح لمشاريع العمل الحر والتعاون",
-  heroCtaWork:"تصفّح الأعمال ↓", heroCtaContact:"تواصل معي",
-  metaPlace:"كارابوك، تركيا", metaField:"برمجيات عربية أولاً", metaStudy:"iOS · macOS · الويب",
-  rolePre:"أبني", scroll:"مرّر",
-  heroSide:"مطوّر مستقل أبني تطبيقات أصلية لـ iOS و macOS والويب — مُصمَّمة من الصفر لتعمل النصوص العربية وتجربتها على الشاشة كما ينبغي.",
-  maniTag:"01 — الفكرة",
-  workTitle:"أعمال<br>مختارة", workCount:"06 مشاريع منشورة — مرّر",
-  caseBtn:"تفاصيل المشروع +",
-  musaidiName:"مساعدي", musaidiSub:"مساعدك العربي",
-  musaidiStatus:"الرئيسي · آيفون · 1.4.8 · صدر",
-  musaidiDesc:"تكلّم بالعربية كما تكلّم صديقاً. تعود إليك ملاحظات ومهام وتذكيرات — مصنّفة ومرتّبة ومنتهية.",
-  bidiName:"إصلاح الاتجاه", bidifixSub:"BidiFix — الاتجاه يُصلَح",
-  bidiStatus:"شريط قوائم macOS · 1.1.0 · للتنزيل",
-  bidiDesc:"تلتقي العربية بالإنجليزية فتنهار الجملة. نقرة واحدة في شريط القوائم تعيد كل كلمة إلى مكانها.",
-  parcelName:"ParcelPair", parcelSub:"ملف PDF واحد، وطباعتان نظيفتان",
-  parcelStatus:"تطبيق ويب · PWA · يعمل الآن",
-  parcelDesc:"أداة متصفح محلية لفصل وقص ملصقات الشحن الحرارية 4×6 وفواتير التعبئة بدقة متجهية. بلا رفع ملفات، وبمعالجة دفعات سريعة.",
-  ankiName:"Anki Toolbox", ankiSub:"ورشة متصفح محلية لملفات .apkg",
-  ankiStatus:"ورشة ويب محلية · يعمل الآن",
-  ankiDesc:"حرّر وافحص وحوّل وقارن حزم Anki بصيغة .apkg محلياً داخل المتصفح — مع الحفاظ التام على سجل المراجعة وجدولة FSRS والوسائط.",
-  afaqName:"استوديو آفاق", afaqSub:"معرض عربي أصيل للدعوات اليدوية",
-  afaqStatus:"موقع عميل · يعمل الآن",
-  afaqDesc:"موقع عرض عربي مخصّص (RTL) لتصاميم الدعوات الإلكترونية والبشارات اليدوية — بمقدّمة ظرف مختوم، وبطاقات تفاعلية، وطلب مباشر عبر واتساب.",
-  turkName:"دفتر التركية", turkSub:"التركية مشروحة بالعربية",
-  turkStatus:"تطبيق ويب · يعمل الآن",
-  turkDesc:"تعلّم التركية مشروحاً بالعربية — لأن الترجمة مرتين ليست طريقة للتعلّم. ورفيق من 44 درساً قيد التطوير.",
-  openLive:"افتح الموقع", turkStack:"ويب · تجربة عربية أولاً · تعليم",
-  bidiTag:"03 — التوقيع", bidiTitle:"الاتجاه ليس<br>تفصيلاً.",
-  bidiSub:"عرض حي واحد، عن قصد: هذه الجمل تخلط العربية بالإنجليزية كما تفعل الرسائل الحقيقية — وتبدأ مكسورة. اختر مثالاً أو اكتب نصّك وشاهد الكلمات تتحرك فعلياً إلى حيث تنتمي.",
-  bidiDemoTag:"عرض حي — نص مختلط الاتجاه",
-  presetMsg:"رسالة", presetApp:"واجهة تطبيق", presetProp:"عرض سعر",
-  bidiInputLabel:"جرّب جملتك الخاصة المختلطة بين العربية والإنجليزية",
-  bidiPlaceholder:"اكتب جملة مختلطة بين العربية والإنجليزية لتجربتها...",
-  bidiApply:"جرّب الجملة",
-  skillsTag:"04 — العدة",
-  journeyTag:"05 — الرحلة", journeyTitle:"ثلاث دول.<br>واتجاه واحد.",
-  j1Where:"اليمن — الجذور", j1Title:"العربية هي البيت",
-  j1Desc:"اللغة التي أفكّر وأمزح وأحلم بها. ولهذا يزعجني كسر العربية في البرمجيات بما يكفي لإصلاحه.",
-  j2Where:"السعودية — النشأة", j2Title:"تعلّم ذاتي على الويب",
-  j2Desc:"من HTML إلى React إلى TypeScript، أبني المواقع والأدوات وأتعلّم كيف تُشحن المنتجات فعلاً.",
-  j3Where:"كارابوك، تركيا — الآن", j3Title:"جامعة وتركية و Swift",
-  j3Desc:"أتعلّم التركية في TÖMER، وأبني منتجات عربية أولاً، وأستعد للهندسة الكهربائية والإلكترونية.",
-  j4Where:"التالي", j4Title:"الدوائر، رسمياً",
-  j4Desc:"الهندسة الكهربائية في جامعة كارابوك — حيث يلتقي الكود بالعالم المادي. وخط المنتجات يستمر في النمو.",
-  earlierTag:"أعمال ويب سابقة",
-  earlier1:"مستكشف ملفات بـ React و TypeScript", earlier2:"موقع متعدد الصفحات، إتقان تخطيط", earlier3:"صفحة هبوط بواجهة اختصار عاملة",
-  contactTag:"06 — تواصل", contactLine1:"لنبنِ شيئًا", contactLine2:"معًا",
-  contactSub:"فكرة منتج عربي، أو خطأ اتجاه يفسد يومك، أو دوائر و Swift — اكتب بالعربية أو الإنجليزية أو بأفضل تركية عندك.",
-  lblEmail:"البريد الإلكتروني", lblGithub:"جيت هب", lblX:"منصة X",
-  copyEmail:"نسخ البريد", copiedEmail:"تم النسخ ✓", copyAnnounce:"تم نسخ البريد الإلكتروني إلى الحافظة",
-  footName:"صخر الهتار", footPlace:"كارابوك، تركيا", footNote:"صفحة واحدة، اتجاهان", backTop:"العودة للأعلى ↑",
-  fixIt:"أصلحها", breakIt:"اكسرها مجدداً",
-  stateBroken:"الحالة: <b>مكسورة</b> — من اليسار قسراً", stateFixed:"الحالة: <b>مُصلَحة</b> — من اليمين حقاً",
-  heroLine1:"صخر", heroLine2:"الهتار", logo:"صخر", heroAria:"صخر الهتار",
-  docTitle:"صخر الهتار — معرض أعمال",
-  cdProblemHead:"المشكلة", cdArchHead:"الهندسة والقرارات التقنية", cdStackHead:"الأدوات والحالة", cdLinksHead:"الروابط",
-  cdPrev:"السابق", cdNext:"التالي", cdCloseAria:"إغلاق تفاصيل المشروع",
-  cdPrivateNote:"قيد التطوير النشط — المستودع خاص حالياً."
-}};
-
-var CASE_ORDER = ["musaidi","bidifix","parcelpair","ankitoolbox","afaq","turkish"];
-var CASE_DATA = {
-  musaidi:{
-    idx:"01/06", latinName:false,
-    en:{
-      status:"Flagship · iPhone · v1.4.8 · Released", title:"Musaidi", sub:"Your Arabic assistant",
-      problem:"Most productivity apps force Arabic speakers to think in rigid English-style forms and manual filing. Natural Arabic speech mixes dialects, dates, and intent — capturing a thought quickly shouldn't require five taps.",
-      arch:[
-        "Built natively in SwiftUI with local-first persistence via SwiftData so notes, tasks, and reminders stay fast and dependable on iPhone.",
-        "Integrated Gemini to turn free-form Arabic speech and text into structured, categorized items instead of leaving raw transcripts.",
-        "Designed every layout, list row, and interaction RTL-first so Arabic alignment and phrasing feel native from launch."
-      ],
-      stack:["SwiftUI","SwiftData","Gemini","iOS","v1.4.8 Released"],
-      links:[{label:"GitHub", href:"https://github.com/sakrfaisal/musaidi"}]
-    },
-    ar:{
-      status:"الرئيسي · آيفون · 1.4.8 · صدر", title:"مساعدي", sub:"مساعدك العربي",
-      problem:"معظم تطبيقات الإنتاجية تجبر المستخدم العربي على قوالب جامدة وإدخال يدوي متكرر. الكلام العربي الطبيعي يجمع بين اللهجة والتوقيت والهدف — وتسجيل فكرة سريعة لا ينبغي أن يتطلب خمس نقرات.",
-      arch:[
-        "بُني أصلياً بـ SwiftUI مع تخزين محلي أولاً عبر SwiftData لبقاء الملاحظات والمهام والتذكيرات سريعة وموثوقة على آيفون.",
-        "دمج Gemini لتحويل الكلام والنص العربي الحر إلى عناصر منظّمة ومصنّفة بدلاً من الاكتفاء بنص خام غير مرتّب.",
-        "تصميم جميع الواجهات والقوائم والتفاعلات بالعربية أولاً (RTL) لتبدو المحاذاة وصياغة التجربة طبيعية من الأساس."
-      ],
-      stack:["SwiftUI","SwiftData","Gemini","iOS","v1.4.8 Released"],
-      links:[{label:"GitHub", href:"https://github.com/sakrfaisal/musaidi"}]
-    }
-  },
-  bidifix:{
-    idx:"02/06", latinName:true,
-    en:{
-      status:"macOS menu bar · v1.1.0 · Downloadable", title:"BidiFix", sub:"Direction, repaired",
-      problem:"Whenever Arabic text mixes with English identifiers, version numbers, or punctuation across everyday apps, the Unicode Bidirectional Algorithm frequently flips word order and breaks readability.",
-      arch:[
-        "Engineered as a lightweight native Swift menu bar utility so fixing broken text stays one click away without leaving your workflow.",
-        "Processes mixed-direction strings using proper Unicode BiDi isolation rules so Latin tokens and numbers stay anchored inside Arabic sentences.",
-        "Ships as a standalone downloadable macOS build focused on speed, predictability, and zero bloat."
-      ],
-      stack:["Swift","macOS","Unicode BiDi","v1.1.0"],
-      links:[{label:"GitHub", href:"https://github.com/sakrfaisal/BidiFix"}]
-    },
-    ar:{
-      status:"شريط قوائم macOS · 1.1.0 · للتنزيل", title:"BidiFix", sub:"إصلاح الاتجاه",
-      problem:"كلما اختلط النص العربي بمصطلحات إنجليزية أو أرقام إصدارات أو علامات ترقيم في التطبيقات اليومية، تتشابك الكلمات وتنقلب الجملة بسبب خوارزمية الاتجاه المزدوج (Unicode BiDi).",
-      arch:[
-        "بُني كأداة خفيفة في شريط قوائم macOS بلغة Swift ليبقى إصلاح النص على بُعد نقرة واحدة دون مغادرة سياق عملك.",
-        "يعالج النصوص المختلطة بقواعد عزل Unicode BiDi الصحيحة لإبقاء الكلمات اللاتينية والأرقام في موضعها الدقيق داخل الجملة العربية.",
-        "يُشحن كبناء macOS مستقل يركّز على السرعة والموثوقية والبساطة دون أي تعقيد زائد."
-      ],
-      stack:["Swift","macOS","Unicode BiDi","v1.1.0"],
-      links:[{label:"GitHub", href:"https://github.com/sakrfaisal/BidiFix"}]
-    }
-  },
-  parcelpair:{
-    idx:"03/06", latinName:true,
-    en:{
-      status:"Web app · PWA · Live now", title:"ParcelPair", sub:"One PDF. Two clean prints.",
-      problem:"Combined shipping-label and packing-slip PDFs force sellers into awkward screenshots, blurry rasterized barcodes, or uploading customer addresses to third-party servers.",
-      arch:[
-        "Parses, auto-detects, crops, and exports PDFs 100% locally in the browser using pdfjs-dist and @cantoo/pdf-lib — preserving lossless vector geometry at 100% scale so thermal barcodes stay razor-sharp.",
-        "Includes auto-detection, interactive drag/resize crop handles, 90° rotation, marketplace presets (StockX, GOAT/alias, eBay), and a batch queue up to 60 pages with #1/N order pairing badges.",
-        "Exports 4×6 in, 100×150 mm, A6, separate packing slips, interleaved paired PDFs, or 2-up sheets as an offline-capable PWA on Cloudflare Workers with Node and Playwright E2E tests."
-      ],
-      stack:["JavaScript","Vite","pdfjs-dist","pdf-lib","PWA","Cloudflare Workers"],
-      links:[
-        {label:"Open live", href:"https://app.parcelpair.workers.dev/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/parcel-pair"}
-      ]
-    },
-    ar:{
-      status:"تطبيق ويب · PWA · يعمل الآن", title:"ParcelPair", sub:"ملف PDF واحد، وطباعتان نظيفتان",
-      problem:"ملفات PDF التي تجمع ملصق الشحن وفاتورة التعبئة في صفحة واحدة تضطر البائعين إلى التقاط لقطات شاشة ضبابية أو رفع بيانات وعناوين العملاء إلى خوادم خارجية.",
-      arch:[
-        "يحلّل ويكتشف ويقصّ ويصدّر ملفات PDF محلياً بنسبة 100% داخل المتصفح عبر pdfjs-dist و @cantoo/pdf-lib — مع الحفاظ على دقة المتجهات (Vector) ومقياس 100% لبقاء الباركود واضحاً للطابعات الحرارية.",
-        "يوفّر اكتشافاً تلقائياً، ومقابض سحب وتغيير حجم للقص، وتدوير 90°، وقوالب جاهزة للمنصات (StockX و GOAT/alias و eBay)، وطابور دفعات حتى 60 صفحة مع شارات مطابقة الطلبات #1/N.",
-        "يصدّر مقاسات 4×6 إنش و 100×150 مم و A6 وفواتير منفصلة أو مدمجة بالتبادل أو صفحتين في ورقة (2-up) كتطبيق PWA يعمل دون إنترنت على Cloudflare Workers مع اختبارات Playwright E2E."
-      ],
-      stack:["JavaScript","Vite","pdfjs-dist","pdf-lib","PWA","Cloudflare Workers"],
-      links:[
-        {label:"افتح الموقع", href:"https://app.parcelpair.workers.dev/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/parcel-pair"}
-      ]
-    }
-  },
-  ankitoolbox:{
-    idx:"04/06", latinName:true,
-    en:{
-      status:"Web workbench · Live now", title:"Anki Toolbox", sub:"Local-first .apkg workbench",
-      problem:"Editing notes, auditing missing media, converting decks to CSV, or diffing .apkg packages usually forces importing into a live Anki profile — risking review history, presets, and FSRS scheduling.",
-      arch:[
-        "Parses modern Zstd-compressed .anki21b (schema 18) and legacy .anki21/.anki2 (schema 11) packages strictly inside browser memory using sql.js WASM, fflate, fzstd, ankipack, and Web Workers.",
-        "Ships four focused routes — Deck Editor, Package & Missing-Media Inspector, APKG-to-CSV Converter, and Deck Diff — enforcing strict memory and Zstd expansion bounds while preserving revlog, scheduling, and media bytes.",
-        "Verified against official headless Anki 26.9.4 multi-profile contract tests and deployed on Cloudflare Workers Static Assets with zero server uploads."
-      ],
-      stack:["TypeScript","Vite","sql.js WASM","Web Workers","fzstd","Cloudflare Workers"],
-      links:[
-        {label:"Open live", href:"https://app.ankitoolbox.workers.dev/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/anki-toolbox"}
-      ]
-    },
-    ar:{
-      status:"ورشة ويب محلية · يعمل الآن", title:"Anki Toolbox", sub:"ورشة متصفح محلية لملفات .apkg",
-      problem:"تعديل الملاحظات أو فحص الوسائط المفقودة أو تصدير CSV أو مقارنة حزم Anki يتطلب عادةً استيراد الملف إلى حساب حي، مما يعرّض سجل المراجعة والإعدادات وجدولة FSRS للخطر.",
-      arch:[
-        "يحلّل حزم .anki21b الحديثة المضغوطة بـ Zstd (مخطط 18) وحزم .anki21/.anki2 القديمة (مخطط 11) محلياً بالكامل داخل ذاكرة المتصفح عبر sql.js WASM و fflate و fzstd و ankipack و Web Workers.",
-        "يقدّم أربع أدوات مخصّصة — محرّر الحزم، وفاحص الحزم والوسائط المفقودة، ومحوّل APKG إلى CSV، وأداة مقارنة الحزم — مع حدود ذاكرة وأمان صارمة لحفظ revlog والجدولة وملفات الوسائط.",
-        "تم التحقق منه عبر اختبارات توافق رسمية مع Anki 26.9.4 بدون واجهة لعدة ملفات شخصية، ومنشور على Cloudflare Workers Static Assets دون أي رفع للخادم."
-      ],
-      stack:["TypeScript","Vite","sql.js WASM","Web Workers","fzstd","Cloudflare Workers"],
-      links:[
-        {label:"افتح الموقع", href:"https://app.ankitoolbox.workers.dev/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/anki-toolbox"}
-      ]
-    }
-  },
-  afaq:{
-    idx:"05/06", latinName:false,
-    en:{
-      status:"Client site · Live now", title:"Afaq Studio", sub:"Arabic-first handmade invitations showcase",
-      problem:"Independent Arabic design studios relying solely on social feeds struggle to present handmade invitations cleanly, explain their craft, or turn browsing interest into structured inquiries.",
-      arch:[
-        "Built an Arabic-first dir=\"rtl\" showcase pairing curated Arabic display typography with a sealed-envelope opening intro that respects prefers-reduced-motion and session state.",
-        "Crafted an interactive draggable hero card deck, categorized invitation showcase, beginner course overview, and pre-filled WhatsApp order links tailored to each selected design.",
-        "Deployed on Cloudflare Workers for fast edge delivery, with a developer credit in the footer linking back to this portfolio."
-      ],
-      stack:["React","TypeScript","RTL","Cloudflare Workers"],
-      links:[
-        {label:"Open live", href:"https://web.afaq-studio.workers.dev/"}
-      ]
-    },
-    ar:{
-      status:"موقع عميل · يعمل الآن", title:"استوديو آفاق", sub:"معرض عربي أصيل للدعوات اليدوية",
-      problem:"المشاريع العربية المستقلة في التصميم اليدوي تعتمد غالباً على حسابات التواصل فقط، مما يصعّب عرض الأعمال بهوية منظّمة وتحويل اهتمام الزائر إلى طلب واضح.",
-      arch:[
-        "بناء معرض عربي بالكامل باتجاه RTL يجمع بين خطوط عربية مختارة ومقدّمة ظرف مختوم تراعي تفضيل تقليل الحركة (prefers-reduced-motion) وحالة الجلسة.",
-        "تصميم مجموعة بطاقات تفاعلية قابلة للسحب في الواجهة الرئيسية، ومعرض مصنّف للدعوات والبشارات، وقسم للدورة التعليمية، وروابط واتساب مجهّزة تلقائياً حسب كل تصميم.",
-        "نشر الموقع على Cloudflare Workers لسرعة التصفح من أقرب خادم، مع توثيق التطوير في تذييل الموقع برابط مباشر إلى هذا المعرض."
-      ],
-      stack:["React","TypeScript","RTL","Cloudflare Workers"],
-      links:[
-        {label:"افتح الموقع", href:"https://web.afaq-studio.workers.dev/"}
-      ]
-    }
-  },
-  turkish:{
-    idx:"06/06", latinName:false,
-    en:{
-      status:"Web app · Live now", title:"Turkish Study Notebook", sub:"Turkish, explained in Arabic",
-      problem:"Most Turkish learning resources explain concepts in English, forcing Arabic-speaking learners to translate twice before understanding grammar or everyday expressions.",
-      arch:[
-        "Structured directly around Arabic-first UX so explanations, examples, and vocabulary pair Turkish phrases straight with clear Arabic meaning.",
-        "Live on the web for quick revision across desktop and mobile without heavy accounts or friction.",
-        "Actively expanding into a structured 44-lesson companion built from real study sessions."
-      ],
-      stack:["Web","Arabic-first UX","Education","Live"],
-      links:[
-        {label:"Open live", href:"https://turkish-course-sums.vercel.app/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/turkish-course-sums"}
-      ]
-    },
-    ar:{
-      status:"تطبيق ويب · يعمل الآن", title:"دفتر التركية", sub:"التركية مشروحة بالعربية",
-      problem:"معظم مصادر تعلّم اللغة التركية تشرح القواعد بالإنجليزية، مما يضطر المتعلّم العربي للترجمة مرتين قبل فهم المعنى الحقيقي أو الاستخدام اليومي.",
-      arch:[
-        "مُهيكَل بتجربة عربية أولاً بحيث تقابل العبارات التركية شروحات عربية مباشرة وواضحة دون لغة وسيطة.",
-        "متاح مباشرةً على الويب للمراجعة السريعة عبر سطح المكتب والجوال دون تعقيد أو حواجز.",
-        "يتوسع حالياً إلى رفيق تعليمي منظّم من 44 درساً مبني على ملاحظات دراسة فعلية."
-      ],
-      stack:["Web","Arabic-first UX","Education","Live"],
-      links:[
-        {label:"افتح الموقع", href:"https://turkish-course-sums.vercel.app/"},
-        {label:"GitHub", href:"https://github.com/sakrfaisal/turkish-course-sums"}
-      ]
-    }
-  }
-};
-
-var MANI = {
-  en:[["Most"],["software"],["treats"],["Arabic",1],["as"],["a"],["translation."],["I"],["build"],["it"],["as"],["the"],["original",1],["—"],["direction,",1],["alignment,",1],["and"],["all."]],
-  ar:[["معظم"],["البرمجيات"],["تعامل"],["العربية",1],["كترجمة."],["أنا"],["أبنيها"],["كأصل",1],["—"],["اتجاهاً",1],["ومحاذاةً",1],["وكل"],["التفاصيل."]]
-};
-var ROT = {
-  en:["Arabic-first apps.","Swift tools.","AI agents.","for the RTL world."],
-  ar:["تطبيقات عربية أولاً.","أدوات Swift.","وكلاء ذكاء اصطناعي.","لعالم الاتجاهين."]
-};
-var MARQUEE = {
-  en:["Arabic-first","Swift","Right-to-left","Karabük","Musaidi","BidiFix","ParcelPair","Anki Toolbox","Afaq Studio"],
-  ar:["العربية أولاً","Swift","من اليمين لليسار","كارابوك","مساعدي","BidiFix","ParcelPair","Anki Toolbox","آفاق"]
-};
-var SKILLS = {
-  en:[["Swift","SwiftUI","TypeScript","React","Arabic-first","Direction"],
-      ["Cloudflare Workers","WASM","Gemini","macOS","iOS","Vite","Circuits"]],
-  ar:[["Swift","SwiftUI","TypeScript","React","العربية أولاً","الاتجاه"],
-      ["Cloudflare Workers","WASM","Gemini","macOS","iOS","Vite","دوائر"]]
-};
-var BIDI_PRESETS = {
-  message:["اجتمعنا","مع","فريق","التسويق","لمناقشة","إطلاق","Version 2.0","يوم","Monday","الساعة","10:00"],
-  appui:["تحديث","BidiFix","v1.1.0","جاهز","للتحميل","على","macOS","15.2","الآن"],
-  proposal:["إجمالي","العرض","7,500","SAR","صالح","حتى","30","May","2026"]
-};
-
-var lang = "en";
-function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
-
-/* ================= marquees (fixed height, cached width, transform only) ================= */
-function buildTrack(track, items, itemClass, setClass){
-  var set = "";
-  items.forEach(function(it, i){
-    var ar = /[\u0600-\u06FF]/.test(it);
-    set += '<span class="' + itemClass + (ar ? " ar" : "") +
-      (itemClass === "skill-item" && i % 2 ? " solid" : "") + '">' + it + "</span>";
-  });
-  track.innerHTML = '<div class="' + setClass + '">' + set + '</div><div class="' + setClass + '" aria-hidden="true">' + set + "</div>";
-}
-function renderMarquees(){
-  buildTrack($("#heroMq"), MARQUEE[lang], "mq-item", "mq-set");
-  buildTrack($("#skillRow1"), SKILLS[lang][0], "skill-item", "skill-set");
-  buildTrack($("#skillRow2"), SKILLS[lang][1], "skill-item", "skill-set");
-  marqueeLoops.forEach(function(l){ l.reset(); });
-}
-var scrollVel = 0;
-var marqueeLoops = [];
-function marqueeLoop(track, baseSpeed, dirSign){
-  var x = 0, half = 0, paused = false;
-  function reset(){
-    half = track.scrollWidth / 2;
-    x = dirSign < 0 ? 0 : -half;
-    track.style.transform = "translate3d(" + x + "px,0,0)";
-  }
-  track.parentElement.addEventListener("pointerenter", function(){ paused = true; });
-  track.parentElement.addEventListener("pointerleave", function(){ paused = false; });
-  track.parentElement.addEventListener("touchstart", function(){ paused = true; }, {passive:true});
-  track.parentElement.addEventListener("touchend", function(){ paused = false; }, {passive:true});
-  return {
-    reset: reset,
-    update: function(dt){
-      if (!half) reset();
-      if (!half) return;
-      if (!paused) x += dirSign * (baseSpeed + Math.min(Math.abs(scrollVel) * 0.6, 14)) * dt;
-      if (x <= -half) x += half;
-      if (x > 0) x -= half;
-      track.style.transform = "translate3d(" + x + "px,0,0)";
-    }
-  };
-}
-
-/* ================= manifesto ================= */
-var maniTween = null, scrollReady = false;
-function renderMani(){
-  $("#maniText").innerHTML = MANI[lang].map(function(w){
-    return '<span class="w' + (w[1] ? " hl" : "") + '">' + w[0] + "</span>";
-  }).join(" ");
-}
-function setupManifesto(){
-  var words = $$("#maniText .w");
-  if (maniTween){
-    if (maniTween.scrollTrigger) maniTween.scrollTrigger.kill();
-    maniTween.kill();
-    maniTween = null;
-  }
-  if (!hasGsap || !window.ScrollTrigger || reduced){
-    words.forEach(function(w){ w.style.opacity = 1; });
-    return;
-  }
-  gsap.set(words, {opacity:.16});
-  maniTween = gsap.to(words, {
-    opacity:1, duration:.6, stagger:.45, ease:"none",
-    scrollTrigger:{
-      trigger:".manifesto", start:"top top+=76", end:"bottom bottom-=8%",
-      scrub:.6, invalidateOnRefresh:true
-    }
-  });
-}
-
-/* ================= bidi lab (presets + safe custom sentence) ================= */
-var bidiWords = BIDI_PRESETS.message.slice();
-var bidiFixed = false, bidiBusy = false;
-function renderBidiWords(words){
-  bidiWords = words;
-  var box = $("#bidiSentence");
-  while (box.firstChild) box.removeChild(box.firstChild);
-  words.forEach(function(w){
-    var span = document.createElement("span");
-    var foreign = /[A-Za-z0-9]/.test(w);
-    span.className = "bw" + (foreign ? " foreign" : "");
-    span.textContent = w;
-    box.appendChild(span);
-  });
-  box.setAttribute("aria-label", words.join(" "));
-}
-function renderBidiState(){
-  $("#bidiBtnTxt").textContent = bidiFixed ? t("breakIt") : t("fixIt");
-  $("#bidiState").innerHTML = bidiFixed ? t("stateFixed") : t("stateBroken");
-  $("#bidiTag2").textContent = t("bidiDemoTag");
-  var input = $("#bidiCustomInput");
-  if (input) input.placeholder = t("bidiPlaceholder");
-}
-function setBidi(fixed, animate){
-  var box = $("#bidiSentence");
-  if (fixed === bidiFixed && animate) return;
-  if (animate && hasGsap && window.Flip && !reduced && !bidiBusy){
-    bidiBusy = true;
-    var state = Flip.getState("#bidiSentence .bw");
-    bidiFixed = fixed;
-    box.classList.toggle("fixed", fixed);
-    renderBidiState();
-    Flip.from(state, {
-      duration: 1.0, ease: "power4.inOut", stagger: 0.03,
-      onComplete: function(){
-        bidiBusy = false;
-        gsap.set("#bidiSentence .bw", {clearProps:"transform"});
-      }
-    });
-    setTimeout(function(){ bidiBusy = false; }, 1450);
-  } else {
-    bidiFixed = fixed;
-    if (hasGsap) gsap.killTweensOf("#bidiSentence .bw");
-    box.classList.toggle("fixed", fixed);
-    $$("#bidiSentence .bw").forEach(function(el){ el.style.transform = ""; });
-    renderBidiState();
-  }
-}
-renderBidiWords(bidiWords);
-$("#bidiBtn").addEventListener("click", function(){ setBidi(!bidiFixed, true); });
-$$(".bidi-preset").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var key = btn.getAttribute("data-preset");
-    if (!BIDI_PRESETS[key]) return;
-    $$(".bidi-preset").forEach(function(b){ b.classList.toggle("active", b === btn); });
-    renderBidiWords(BIDI_PRESETS[key].slice());
-    setBidi(false, false);
-    setTimeout(function(){ setBidi(true, true); }, 280);
-  });
-});
-$("#bidiCustomForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var raw = ($("#bidiCustomInput").value || "").trim();
-  if (!raw) return;
-  var tokens = raw.split(/\s+/).filter(Boolean).slice(0, 20);
-  if (!tokens.length) return;
-  $$(".bidi-preset").forEach(function(b){ b.classList.remove("active"); });
-  renderBidiWords(tokens);
-  setBidi(false, false);
-  setTimeout(function(){ setBidi(true, true); }, 260);
-});
-
-/* ================= rotator (zero-gap cross-slide) ================= */
-var rotIdx = 0, rotTimer = null, rotFront = "A";
-function rotStep(){
-  var outEl = rotFront === "A" ? $("#rotA") : $("#rotB");
-  var inEl  = rotFront === "A" ? $("#rotB") : $("#rotA");
-  rotIdx = (rotIdx + 1) % ROT[lang].length;
-  inEl.textContent = ROT[lang][rotIdx];
-  rotFront = rotFront === "A" ? "B" : "A";
-  if (hasGsap && !reduced){
-    gsap.killTweensOf([outEl, inEl]);
-    gsap.to(outEl, {yPercent:-110, opacity:0, duration:.45, ease:"power3.in"});
-    gsap.fromTo(inEl, {yPercent:110, opacity:0}, {yPercent:0, opacity:1, duration:.52, ease:"power3.out", delay:.08});
-  } else {
-    outEl.style.opacity = 0;
-    inEl.style.opacity = 1;
-    inEl.style.transform = "";
-  }
-}
-function startRotator(){
-  if (rotTimer) clearInterval(rotTimer);
-  rotIdx = rotIdx % ROT[lang].length;
-  var a = $("#rotA"), b = $("#rotB");
-  a.textContent = ROT[lang][rotIdx];
-  b.textContent = "";
-  rotFront = "A";
-  if (hasGsap){
-    gsap.killTweensOf([a, b]);
-    gsap.set(a, {yPercent:0, opacity:1});
-    gsap.set(b, {yPercent:110, opacity:0});
-  } else {
-    a.style.opacity = 1; b.style.opacity = 0;
-  }
-  if (!reduced) rotTimer = setInterval(rotStep, 2600);
-}
-
-/* ================= section index + active nav sync ================= */
-var currentSec = null;
-var navMap = { "02":"work", "03":"direction", "05":"journey", "06":"contact" };
-function updateSecIdx(sec){
-  if (!sec) return;
-  currentSec = sec;
-  var num = sec.getAttribute("data-sec");
-  $("#secIdx").textContent = num + " — " + sec.getAttribute(lang === "ar" ? "data-sec-ar" : "data-sec-en");
-  var activeKey = navMap[num] || "";
-  $$("[data-nav]").forEach(function(a){
-    if (a.getAttribute("data-nav") === activeKey) a.setAttribute("aria-current", "location");
-    else a.removeAttribute("aria-current");
-  });
-}
-
-/* ================= mobile menu drawer ================= */
-var menuBtn = $("#navMenuBtn"), mobileNav = $("#mobileNav");
-function setMobileMenu(open){
-  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  mobileNav.hidden = !open;
-}
-menuBtn.addEventListener("click", function(){
-  setMobileMenu(mobileNav.hidden);
-});
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && !mobileNav.hidden){
-    setMobileMenu(false);
-    menuBtn.focus();
-  }
-});
-document.addEventListener("click", function(e){
-  if (!mobileNav.hidden && !mobileNav.contains(e.target) && !menuBtn.contains(e.target)){
-    setMobileMenu(false);
-  }
-});
-
-/* ================= smooth anchor scrolling ================= */
-function scrollToTarget(selector){
-  setMobileMenu(false);
-  var el = $(selector);
-  if (!el) return;
-  if (selector === "#top"){ scrollTop(); return; }
-  if (lenis){ lenis.start(); lenis.scrollTo(el, { offset: -76, duration: 1.0, force: true }); }
-  else {
-    var top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 76;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
-  }
-}
-$$('a[href^="#"]').forEach(function(a){
-  var href = a.getAttribute("href");
-  if (!href || href === "#" || href === "#heroTitle") return;
-  a.addEventListener("click", function(e){
-    e.preventDefault();
-    scrollToTarget(href);
-  });
-});
-
-/* ================= copy email button ================= */
-var copyTimer = null;
-function fallbackCopy(text){
-  var ta = document.createElement("textarea");
-  ta.value = text;
-  ta.setAttribute("readonly", "");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  var ok = false;
-  try { ok = document.execCommand("copy"); } catch(e){}
-  document.body.removeChild(ta);
-  return ok;
-}
-$("#copyEmailBtn").addEventListener("click", function(){
-  var email = "alhetar.sakhr@gmail.com";
-  var btn = $("#copyEmailBtn"), txt = $("#copyEmailTxt"), live = $("#copyStatus");
-  function showCopied(){
-    clearTimeout(copyTimer);
-    btn.classList.add("copied");
-    txt.textContent = t("copiedEmail");
-    live.textContent = t("copyAnnounce");
-    copyTimer = setTimeout(function(){
-      btn.classList.remove("copied");
-      txt.textContent = t("copyEmail");
-      live.textContent = "";
-    }, 2200);
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(email).then(showCopied, function(){
-      if (fallbackCopy(email)) showCopied();
-    });
-  } else if (fallbackCopy(email)){
-    showCopied();
-  }
-});
-
-/* ================= case study native <dialog> ================= */
-var caseDialog = $("#caseDialog");
-var activeCaseKey = "musaidi";
-function renderCaseStudy(key){
-  var item = CASE_DATA[key];
-  if (!item) return;
-  activeCaseKey = key;
-  var d = item[lang];
-  $("#caseKicker").textContent = item.idx + " — " + d.status;
-  var titleEl = $("#caseTitle");
-  titleEl.textContent = d.title;
-  titleEl.classList.toggle("latin-name", !!item.latinName);
-  titleEl.setAttribute("lang", item.latinName ? "en" : lang);
-  $("#caseSub").textContent = d.sub;
-  $("#caseProblem").textContent = d.problem;
-  var ul = $("#caseArch");
-  while (ul.firstChild) ul.removeChild(ul.firstChild);
-  d.arch.forEach(function(pt){
-    var li = document.createElement("li");
-    li.textContent = pt;
-    ul.appendChild(li);
-  });
-  var stackBox = $("#caseStack");
-  while (stackBox.firstChild) stackBox.removeChild(stackBox.firstChild);
-  d.stack.forEach(function(s){
-    var chip = document.createElement("span");
-    chip.className = "cd-chip";
-    chip.textContent = s;
-    stackBox.appendChild(chip);
-  });
-  var linksBox = $("#caseLinks");
-  while (linksBox.firstChild) linksBox.removeChild(linksBox.firstChild);
-  if (d.links.length){
-    d.links.forEach(function(lk){
-      var a = document.createElement("a");
-      a.className = "p-link";
-      a.href = lk.href;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.setAttribute("data-hover", "");
-      a.innerHTML = lk.label + ' <span class="arr" aria-hidden="true">↗</span>';
-      linksBox.appendChild(a);
-    });
-  } else {
-    var note = document.createElement("span");
-    note.className = "cd-note";
-    note.textContent = t("cdPrivateNote");
-    linksBox.appendChild(note);
-  }
-  $("#caseCloseBtn").setAttribute("aria-label", t("cdCloseAria"));
-}
-function openCaseStudy(key){
-  renderCaseStudy(key);
-  if (typeof hideCursor === "function") hideCursor();
-  if (lenis) lenis.stop();
-  caseDialog.showModal();
-  $(".cd-body", caseDialog).scrollTop = 0;
-}
-function stepCaseStudy(delta){
-  var idx = CASE_ORDER.indexOf(activeCaseKey);
-  var next = (idx + delta + CASE_ORDER.length) % CASE_ORDER.length;
-  renderCaseStudy(CASE_ORDER[next]);
-  $(".cd-body", caseDialog).scrollTop = 0;
-}
-$$("[data-case]").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    openCaseStudy(btn.getAttribute("data-case"));
-  });
-});
-$("#casePrevBtn").addEventListener("click", function(){ stepCaseStudy(-1); });
-$("#caseNextBtn").addEventListener("click", function(){ stepCaseStudy(1); });
-caseDialog.addEventListener("close", function(){
-  caseDialog.returnValue = "";
-  if (lenis) lenis.start();
-});
-/* Safari light-dismiss fallback for <dialog closedby="any"> */
-if (!("closedBy" in HTMLDialogElement.prototype)){
-  var outside = function(e, d){
-    var r = d.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  };
-  var pressedOutside = false;
-  caseDialog.addEventListener("pointerdown", function(e){ pressedOutside = outside(e, caseDialog); });
-  caseDialog.addEventListener("pointerup", function(e){
-    if (pressedOutside && outside(e, caseDialog)) caseDialog.close();
-  });
-}
-
-/* ================= language ================= */
-function updateAriaLabels(){
-  $$("[data-aria-en]").forEach(function(el){
-    el.setAttribute("aria-label", el.getAttribute(lang === "ar" ? "data-aria-ar" : "data-aria-en"));
-  });
-  $$("[data-case]").forEach(function(btn){
-    var item = CASE_DATA[btn.getAttribute("data-case")];
-    if (!item) return;
-    btn.setAttribute("aria-label", lang === "ar"
-      ? "تفاصيل مشروع " + item.ar.title
-      : item.en.title + " case study");
-  });
-  $("#primaryNav").setAttribute("aria-label", lang === "ar" ? "التنقّل الرئيسي" : "Primary");
-  $("#mobileNav").setAttribute("aria-label", lang === "ar" ? "قائمة الجوال" : "Mobile");
-  $("#langToggle").setAttribute("aria-label", lang === "ar" ? "اللغة" : "Language");
-}
-function applyLang(next, keepScroll){
-  var y = window.scrollY || window.pageYOffset || 0;
-  lang = next;
-  var root = document.documentElement;
-  root.lang = lang;
-  root.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = t("docTitle");
-  $$("[data-i18n]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n")); });
-  $$("[data-en]").forEach(function(el){ el.textContent = el.getAttribute(lang === "ar" ? "data-ar" : "data-en"); });
-  $("#heroLine1").textContent = t("heroLine1");
-  $("#heroLine2").textContent = t("heroLine2");
-  $("#heroTitle").setAttribute("aria-label", t("heroAria"));
-  $("#logoTxt").textContent = t("logo");
-  var enBtn = $("#langEn"), arBtn = $("#langAr");
-  enBtn.classList.toggle("active", lang === "en");
-  arBtn.classList.toggle("active", lang === "ar");
-  enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-  arBtn.setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
-  updateAriaLabels();
-  renderMarquees();
-  renderMani();
-  setBidi(bidiFixed, false);
-  startRotator();
-  updateSecIdx(currentSec || $("[data-sec]"));
-  if (caseDialog.open) renderCaseStudy(activeCaseKey);
-  try { localStorage.setItem("sakhr_lang", lang); } catch(e){}
-  try { history.replaceState(null, "", location.pathname + location.search + (lang === "ar" ? "#ar" : "")); } catch(e){}
-  root.classList.remove("lang-ar");
-  if (scrollReady){
-    setupManifesto();
-    if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
-    if (keepScroll){
-      if (lenis) lenis.scrollTo(y, {immediate:true});
-      window.scrollTo(0, y);
-    }
-  }
-}
-var flipping = false;
-function flipTo(next){
-  if (next === lang || flipping) return;
-  if (typeof hideCursor === "function") hideCursor();
-  setMobileMenu(false);
-  if (!hasGsap || reduced){ applyLang(next, true); return; }
-  flipping = true;
-  var wipe = $("#wipe"), word = $("#wipeWord");
-  word.textContent = next === "ar" ? "العربية" : "English";
-  word.classList.toggle("latin", next === "en");
-  var fromLeft = next === "ar";
-  var applied = false;
-  function doApply(){ if (!applied){ applied = true; applyLang(next, true); } }
-  setTimeout(doApply, 520);
-  setTimeout(function(){ flipping = false; wipe.style.transform = "scaleX(0)"; }, 1900);
-  gsap.timeline({onComplete:function(){ flipping = false; }})
-    .set(wipe, {transformOrigin: fromLeft ? "right center" : "left center"})
-    .to(wipe, {scaleX:1, duration:.45, ease:"power4.inOut"})
-    .to(word, {opacity:1, duration:.16}, "-=.12")
-    .add(doApply)
-    .to(word, {opacity:0, duration:.16, delay:.22})
-    .set(wipe, {transformOrigin: fromLeft ? "left center" : "right center"})
-    .to(wipe, {scaleX:0, duration:.48, ease:"power4.inOut"});
-}
-$("#langEn").addEventListener("click", function(){ flipTo("en"); });
-$("#langAr").addEventListener("click", function(){ flipTo("ar"); });
-
-/* ================= smooth scroll ================= */
-var lenis = null;
-if (!reduced && finePointer && typeof window.Lenis !== "undefined" && hasGsap && window.ScrollTrigger){
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
-  gsap.ticker.lagSmoothing(0);
-}
-function scrollTop(){
-  setMobileMenu(false);
-  if (lenis){ lenis.start(); lenis.scrollTo(0, {duration:1.1, force:true}); }
-  else window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
-}
-
-/* ================= choreography (transform/opacity only) ================= */
-function heroIntro(){
-  if (!hasGsap || reduced) return;
-  var tl = gsap.timeline({defaults:{ease:"power4.out"}});
-  tl.fromTo("#heroLine1", {yPercent:115}, {yPercent:0, duration:.95})
-    .fromTo("#heroLine2", {yPercent:115}, {yPercent:0, duration:.95}, "-=.76")
-    .fromTo(".hero-meta > *", {y:20, opacity:0}, {y:0, opacity:1, stagger:.07, duration:.6}, "-=.62")
-    .fromTo(".hero-side-col > *", {y:26, opacity:0}, {y:0, opacity:1, stagger:.08, duration:.68}, "-=.5")
-    .fromTo("header .bar > *", {y:-20, opacity:0}, {y:0, opacity:1, stagger:.06, duration:.6}, "-=.62")
-    .fromTo(".marquee", {opacity:0}, {opacity:1, duration:.65}, "-=.45");
-}
-function reveal(targets, fromVars, trigger, start){
-  var vars = {
-    scrollTrigger:{trigger:trigger, start:start || "top 94%", once:true, fastScrollEnd:true}};
-  for (var k in fromVars) vars[k] = fromVars[k];
-  gsap.from(targets, vars);
-}
-function setupScroll(){
-  if (!hasGsap || !window.ScrollTrigger){ scrollReady = true; return; }
-
-  ScrollTrigger.create({
-    onUpdate: function(self){ scrollVel = self.getVelocity() / 60; }
-  });
-  $$("[data-sec]").forEach(function(sec){
-    ScrollTrigger.create({
-      trigger: sec, start:"top 55%", end:"bottom 55%",
-      onToggle: function(self){ if (self.isActive) updateSecIdx(sec); }
-    });
-  });
-
-  setupManifesto();
-  if (reduced){ scrollReady = true; return; }
-
-  /* hero parallax out (transform only; hero box height never changes) */
-  gsap.to(".hero h1", {
-    yPercent: 12, opacity:.25, ease:"none",
-    scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:true}
-  });
-
-  reveal(".work-head h2", {yPercent:45, opacity:0, duration:.85, ease:"power4.out"}, ".work-head", "top 92%");
-
-  var panels = $$(".panel");
-  var mm = gsap.matchMedia();
-  panels.forEach(function(panel, i){
-    var tl = gsap.timeline({
-      scrollTrigger:{trigger:panel, start:"top 92%", once:true, fastScrollEnd:true}});
-    tl.from(panel.querySelector(".p-index"), {y:36, opacity:0, duration:.55, ease:"power4.out"})
-      .from(panel.querySelector(".p-name"), {yPercent:26, opacity:0, duration:.65, ease:"power4.out"}, "-=.45")
-      .from(panel.querySelector(".p-sub"), {y:20, opacity:0, duration:.5, ease:"power3.out"}, "-=.48")
-      .from(panel.querySelector(".p-desc"), {y:24, opacity:0, duration:.55, ease:"power3.out"}, "-=.42")
-      .from(panel.querySelector(".p-foot"), {y:18, opacity:0, duration:.45, ease:"power3.out"}, "-=.4")
-      .from(panel.querySelector(".p-mock"), {y:28, opacity:0, duration:.65, ease:"power3.out"}, "-=.55");
-
-    var drawEls = $$(".draw", panel);
-    drawEls.forEach(function(el){
-      try{
-        var len = el.getTotalLength();
-        el.style.strokeDasharray = len;
-        el.style.strokeDashoffset = len;
-      }catch(e){}
-    });
-    ScrollTrigger.create({trigger:panel, start:"top 90%", once:true, fastScrollEnd:true, onEnter:function(){
-      drawEls.forEach(function(el){
-        gsap.to(el, {strokeDashoffset:0, duration:1.1, ease:"power2.inOut"});
-      });
-    }});
-    gsap.from($$(".fade-el", panel),
-      {opacity:0, y:10, stagger:.05, duration:.45, ease:"power2.out",
-       scrollTrigger:{trigger:panel, start:"top 90%", once:true, fastScrollEnd:true}});
-    if (i > 0){
-      var prevPanel = panels[i-1], prevScrim = prevPanel.querySelector(".p-scrim");
-      mm.add("(min-height: 621px)", function(){
-        var stackTl = gsap.timeline({
-          scrollTrigger:{trigger:panel, start:"top bottom", end:"top top+=76", scrub:true, invalidateOnRefresh:true}
-        });
-        stackTl.to(prevPanel, {scale:.96, transformOrigin:"center top", ease:"none"}, 0);
-        if (prevScrim) stackTl.to(prevScrim, {opacity:.42, ease:"none"}, 0);
-      });
-    }
-  });
-
-  ScrollTrigger.create({
-    trigger:".bidi-stage", start:"top 68%", once:true,
-    onEnter:function(){ setTimeout(function(){ if (!bidiFixed) setBidi(true, true); }, 450); }
-  });
-  reveal(".bidi h2", {yPercent:40, opacity:0, duration:.85, ease:"power4.out"}, ".bidi", "top 92%");
-
-  gsap.to("#jLineFill", {scaleY:1, ease:"none",
-    scrollTrigger:{trigger:".j-track", start:"top 72%", end:"bottom 55%", scrub:.5}});
-  $$(".j-stop").forEach(function(stop){
-    reveal(stop, {y:34, opacity:0, duration:.75, ease:"power3.out"}, stop, "top 94%");
-  });
-  reveal(".journey h2", {yPercent:40, opacity:0, duration:.85, ease:"power4.out"}, ".journey", "top 92%");
-
-  reveal(".contact .big-line.outline", {xPercent:-6, opacity:0, duration:.9, ease:"power4.out"}, ".contact", "top 92%");
-  reveal(".contact .big-line.signal", {xPercent:6, opacity:0, duration:.9, ease:"power4.out"}, ".contact", "top 90%");
-  reveal(".contact-links .magnet", {y:32, opacity:0, stagger:.08, duration:.7, ease:"power3.out"}, ".contact-links", "top 95%");
-
-  scrollReady = true;
-}
-
-/* ================= cursor + magnetic (contact only; nav never moves) ================= */
-var hideCursor = function(){};
-if (hasGsap && !reduced){
-  var cursor = $("#cursor");
-  var cx = gsap.quickTo(cursor, "x", {duration:.08, ease:"power2.out"});
-  var cy = gsap.quickTo(cursor, "y", {duration:.08, ease:"power2.out"});
-  var cursorShown = false;
-  hideCursor = function(){
-    cursorShown = false;
-    cursor.style.opacity = "0";
-    cursor.classList.remove("big");
-  };
-  window.addEventListener("pointermove", function(e){
-    if (!finePointerMQ.matches || (e.pointerType && e.pointerType !== "mouse") || caseDialog.open){
-      hideCursor(); return;
-    }
-    if (!cursorShown){
-      cursorShown = true;
-      gsap.set(cursor, {x:e.clientX, y:e.clientY});
-      cursor.style.opacity = "1";
-    }
-    cx(e.clientX); cy(e.clientY);
-  });
-  document.addEventListener("pointerleave", hideCursor);
-  document.addEventListener("pointercancel", hideCursor);
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) hideCursor(); });
-  window.addEventListener("blur", hideCursor);
-  window.addEventListener("touchstart", hideCursor, {passive:true});
-  window.addEventListener("resize", hideCursor);
-  document.addEventListener("pointerover", function(e){
-    if (!finePointerMQ.matches || (e.pointerType && e.pointerType !== "mouse") || caseDialog.open) return;
-    if (e.target && e.target.closest("[data-hover], a, button")) cursor.classList.add("big");
-  });
-  document.addEventListener("pointerout", function(e){
-    if (e.pointerType && e.pointerType !== "mouse") return;
-    var rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-hover], a, button") : null;
-    if (!rel) cursor.classList.remove("big");
-  });
-  if (finePointer){
-    $$(".magnet").forEach(function(el){
-      el.addEventListener("pointermove", function(e){
-        if (!finePointerMQ.matches || (e.pointerType && e.pointerType !== "mouse")) return;
-        var r = el.getBoundingClientRect();
-        gsap.to(el, {x:(e.clientX - r.left - r.width/2) * .25,
-                     y:(e.clientY - r.top - r.height/2) * .25,
-                     duration:.4, ease:"power3.out"});
-      });
-      el.addEventListener("pointerleave", function(){
-        gsap.to(el, {x:0, y:0, duration:.7, ease:"elastic.out(1,.45)"});
-      });
-    });
-    var hx = gsap.quickTo("#heroLine2", "x", {duration:.9, ease:"power3"});
-    $(".hero").addEventListener("pointermove", function(e){
-      if (!finePointerMQ.matches || (e.pointerType && e.pointerType !== "mouse")) return;
-      hx((e.clientX / window.innerWidth - .5) * -22);
-    });
-  }
-}
-
-/* ================= boot ================= */
-renderMani();
-renderBidiState();
-updateAriaLabels();
-if (window.__initialLang === "ar") applyLang("ar", false);
-else { renderMarquees(); startRotator(); updateSecIdx($("[data-sec]")); }
-
-var booted = false;
-function boot(){
-  if (booted) return;
-  booted = true;
-  setupScroll();
-  if (hasGsap && !reduced){
-    marqueeLoops = [
-      marqueeLoop($("#heroMq"), 1.1, -1),
-      marqueeLoop($("#skillRow1"), 1.5, -1),
-      marqueeLoop($("#skillRow2"), 1.5, 1)
-    ];
-    marqueeLoops.forEach(function(l){ l.reset(); });
-    gsap.ticker.add(function(time, deltaMs){
-      var dt = Math.min(deltaMs / 16.7, 3);
-      marqueeLoops.forEach(function(l){ l.update(dt); });
-      scrollVel *= .92;
-    });
-  } else {
-    $$("#maniText .w").forEach(function(w){ w.style.opacity = 1; });
-  }
-  if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
-}
-
-var loader = $("#loader");
-var skipLoader = document.documentElement.classList.contains("loader-skip");
-if (reduced || !hasGsap || skipLoader){
-  loader.style.display = "none";
-  boot();
-  if (skipLoader && hasGsap && !reduced) heroIntro();
-} else {
-  if (lenis) lenis.stop();
-  boot();
-  var count = {v:0};
-  var lifted = false;
-  function lift(){
-    if (lifted) return;
-    lifted = true;
-    try { sessionStorage.setItem("sakhr_seen", "1"); } catch(e){}
-    gsap.timeline()
-      .to("#loader .l-name", {yPercent:-30, opacity:0, duration:.28, ease:"power3.in"})
-      .to(loader, {yPercent:-100, duration:.58, ease:"power4.inOut", onComplete:function(){
-          loader.style.display = "none";
-          if (lenis) lenis.start();
-        }}, "-=.08")
-      .add(heroIntro, "-=.35");
-  }
-  gsap.to(count, {v:100, duration:.65, ease:"power2.inOut", onUpdate:function(){
-      $("#loadCount").textContent = Math.round(count.v);
-      $("#loadBar").style.transform = "scaleX(" + (count.v / 100) + ")";
-    }});
-  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-  var minHold = new Promise(function(r){ setTimeout(r, 700); });
-  var fontsCapped = Promise.race([fontsReady, new Promise(function(r){ setTimeout(r, 1200); })]);
-  Promise.all([minHold, fontsCapped]).then(function(){ lift(); });
-  fontsReady.then(function(){
-    marqueeLoops.forEach(function(l){ l.reset(); });
-    if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
-  });
-  setTimeout(function(){
-    if (loader.style.display !== "none" && !lifted){
-      lifted = true;
-      loader.style.display = "none";
-      gsap.set("#heroLine1,#heroLine2,.hero-meta > *,.hero-side-col > *,header .bar > *,.marquee",
-        {clearProps:"transform,opacity"});
-      if (lenis) lenis.start();
-    }
-  }, 2800);
-}
-
-/* Resize / rotation: refresh triggers and marquee widths once, debounced. */
-var resizeTimer = null;
-window.addEventListener("resize", function(){
-  if (window.innerWidth > 768) setMobileMenu(false);
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function(){
-    marqueeLoops.forEach(function(l){ l.reset(); });
-    if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
-  }, 180);
-});
-window.addEventListener("load", function(){
-  marqueeLoops.forEach(function(l){ l.reset(); });
-  if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
-});
-</script>
 </body>
 </html>

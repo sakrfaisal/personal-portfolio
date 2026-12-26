@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page-lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="description" content="صخر الهتار — مطوّر مستقل أبني تطبيقات أصلية لـ iOS و macOS والويب مصمّمة بالعربية أولاً." />
+<link rel="canonical" href="https://sakhr.vercel.app/ar/" />
+<link rel="alternate" hreflang="en" href="https://sakhr.vercel.app/" />
+<link rel="alternate" hreflang="ar" href="https://sakhr.vercel.app/ar/" />
+<link rel="alternate" hreflang="x-default" href="https://sakhr.vercel.app/" />
+<meta property="og:title" content="صخر الهتار — معرض أعمال" />
+<meta property="og:description" content="مطوّر مستقل أبني تطبيقات أصلية لـ iOS و macOS والويب — مساعدي، BidiFix، ParcelPair، Anki Toolbox، استوديو آفاق، ودفتر التركية." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sakhr.vercel.app/ar/" />
+<meta property="og:locale" content="ar_SA" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content="https://sakhr.vercel.app/og-image-ar.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="صخر الهتار — برمجيات عربية أولاً لـ iOS و macOS والويب" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="صخر الهتار — معرض أعمال" />
+<meta name="twitter:description" content="مطوّر مستقل أبني تطبيقات أصلية لـ iOS و macOS والويب مصمّمة بالعربية أولاً." />
+<meta name="twitter:image" content="https://sakhr.vercel.app/og-image-ar.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Crect x='10' y='44' width='44' height='9' fill='%23ff4d00'/%3E%3C/svg%3E" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-kufi-arabic-700-900-ar.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ibm-plex-sans-arabic-400-ar.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/styles.css?v=20261226" />
+<title>صخر الهتار — معرض أعمال</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://sakhr.vercel.app/#person",
+      "name": "صخر الهتار",
+      "alternateName": "Sakhr Alhetar",
+      "url": "https://sakhr.vercel.app/ar/",
+      "email": "mailto:alhetar.sakhr@gmail.com",
+      "jobTitle": "مطوّر برمجيات مستقل",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "كارابوك، تركيا"
+      },
+      "knowsLanguage": ["ar", "en", "tr"],
+      "sameAs": [
+        "https://github.com/sakrfaisal",
+        "https://x.com/dev_sakhr"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sakhr.vercel.app/ar/#website",
+      "url": "https://sakhr.vercel.app/ar/",
+      "name": "صخر الهتار — معرض أعمال",
+      "inLanguage": ["ar", "en"],
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "مساعدي",
+      "alternateName": "Musaidi",
+      "operatingSystem": "iOS",
+      "applicationCategory": "ProductivityApplication",
+      "softwareVersion": "1.4.8",
+      "description": "مساعد آيفون عربي أولاً يحوّل الكلام والنص العربي الطبيعي إلى ملاحظات ومهام وتذكيرات منظّمة.",
+      "url": "https://github.com/sakrfaisal/musaidi",
+      "releaseNotes": "https://github.com/sakrfaisal/musaidi/releases/tag/v1.4.8",
+      "image": "https://sakhr.vercel.app/assets/projects/musaidi-home.webp",
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "BidiFix",
+      "operatingSystem": "macOS",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.1.0",
+      "description": "أداة خفيفة في شريط قوائم macOS لإصلاح اتجاه النصوص المختلطة بين العربية والإنجليزية.",
+      "url": "https://github.com/sakrfaisal/BidiFix",
+      "downloadUrl": "https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0",
+      "image": "https://sakhr.vercel.app/assets/projects/bidifix.webp",
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ParcelPair",
+      "operatingSystem": "Web",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "أداة متصفح محلية لفصل وقص ملصقات الشحن الحرارية 4×6 وفواتير التعبئة بدقة متجهية دون رفع ملفات.",
+      "url": "https://app.parcelpair.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/parcelpair.webp",
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Anki Toolbox",
+      "operatingSystem": "Web",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "ورشة متصفح محلية لتحرير وفحص وتحويل ومقارنة حزم Anki بصيغة .apkg مع حفظ جدولة FSRS.",
+      "url": "https://app.ankitoolbox.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/ankitoolbox.webp",
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "name": "استوديو آفاق",
+      "alternateName": "آفاق للتصميم اليدوي",
+      "inLanguage": "ar",
+      "description": "موقع عرض عربي باتجاه RTL للدعوات الإلكترونية والبشارات اليدوية.",
+      "url": "https://web.afaq-studio.workers.dev/",
+      "image": "https://sakhr.vercel.app/assets/projects/afaq.webp",
+      "creator": { "@id": "https://sakhr.vercel.app/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "دفتر التركية",
+      "operatingSystem": "Web",
+      "applicationCategory": "EducationalApplication",
+      "description": "رفيق تعليمي عربي لتعلّم اللغة التركية دون الحاجة للترجمة مرتين.",
+      "url": "https://turkish-course-sums.vercel.app/",
+      "image": "https://sakhr.vercel.app/assets/projects/turkish.webp",
+      "author": { "@id": "https://sakhr.vercel.app/#person" }
+    }
+  ]
+}
+</script>
+<script src="/assets/boot.js?v=20261226"></script>
+<script defer src="/assets/data.js?v=20261226"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/assets/vendor/Flip.min.js"></script>
+<script defer src="/assets/vendor/lenis.min.js"></script>
+<script defer src="/assets/app.js?v=20261226"></script>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="l-top mono">
+    <span><span class="only-en">Sakhr Alhetar</span><span class="only-ar ar-txt">صخر الهتار</span></span>
+    <span><span class="only-en">Karabük, Türkiye</span><span class="only-ar ar-txt">كارابوك، تركيا</span></span>
+  </div>
+  <div class="l-name"><span class="only-en">Sakhr</span><span class="only-ar ar-txt">صخر</span><span class="dot">.</span></div>
+  <div>
+    <div class="l-bottom">
+      <span class="mono dim-txt"><span class="only-en">Arabic-first software</span><span class="only-ar ar-txt">برمجيات عربية أولاً</span></span>
+      <span class="l-count" id="loadCount">0</span>
+    </div>
+    <div class="l-bar"><i id="loadBar"></i></div>
+  </div>
+</div>
+
+<div id="wipe" aria-hidden="true"><span id="wipeWord">English</span></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header>
+  <a class="skip-link visually-hidden" href="#heroTitle" data-i18n="skipContent">انتقل إلى المحتوى</a>
+  <div class="wrap bar">
+    <a class="logo" href="#top" id="logoLink" data-hover><span id="logoTxt">صخر</span><sup>©</sup></a>
+    <nav class="nav" id="primaryNav" aria-label="التنقّل الرئيسي">
+      <a href="#work" data-nav="work" data-hover data-i18n="navWork">الأعمال</a>
+      <a href="#direction" data-nav="direction" data-hover data-i18n="navDir">الاتجاه</a>
+      <a href="#journey" data-nav="journey" data-hover data-i18n="navJourney">الرحلة</a>
+      <a href="#services" data-nav="services" data-hover data-i18n="navServices">الخدمات</a>
+      <a href="#contact" data-nav="contact" data-hover data-i18n="navContact">تواصل</a>
+    </nav>
+    <span class="idx mono" id="secIdx">00 — المقدمة</span>
+    <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="mobileNav" data-hover>
+      <span data-i18n="menuBtn">القائمة</span>
+    </button>
+    <div class="lang-toggle" id="langToggle" dir="ltr" role="group" aria-label="اللغة">
+      <button type="button" id="langEn" aria-pressed="false" data-hover>EN</button>
+      <button type="button" id="langAr" class="ar-txt active" aria-pressed="true" data-hover>عربي</button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال" hidden>
+  <a href="#work" data-nav="work"><span data-i18n="navWork">الأعمال</span><span class="m-num">02</span></a>
+  <a href="#direction" data-nav="direction"><span data-i18n="navDir">الاتجاه</span><span class="m-num">03</span></a>
+  <a href="#journey" data-nav="journey"><span data-i18n="navJourney">الرحلة</span><span class="m-num">05</span></a>
+  <a href="#services" data-nav="services"><span data-i18n="navServices">الخدمات</span><span class="m-num">06</span></a>
+  <a href="#contact" data-nav="contact"><span data-i18n="navContact">تواصل</span><span class="m-num">07</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-sec="00" data-sec-en="Intro" data-sec-ar="المقدمة">
+    <div class="hero-wrap">
+      <div class="hero-meta mono">
+        <span><b data-i18n="metaPlace">كارابوك، تركيا</b></span>
+        <span data-i18n="metaField">برمجيات عربية أولاً</span>
+        <span data-i18n="metaStudy">iOS · macOS · الويب</span>
+      </div>
+      <div class="hero-main">
+        <h1 id="heroTitle" tabindex="-1" aria-label="صخر الهتار">
+          <span class="h-line h-line1"><span class="h-inner" id="heroLine1">صخر</span></span>
+          <span class="h-line h-line2"><span class="h-inner" id="heroLine2">الهتار</span></span>
+        </h1>
+        <div class="hero-side-col">
+          <div class="avail"><span class="avail-dot" aria-hidden="true"></span><span class="mono" data-i18n="availText">متاح لمشاريع العمل الحر والتعاون</span></div>
+          <p class="role"><span data-i18n="rolePre">أبني</span>
+            <span class="rot"><span id="rotA">تطبيقات عربية أولاً.</span><span id="rotB" aria-hidden="true"></span></span>
+          </p>
+          <p class="hero-side" data-i18n="heroSide">مطوّر مستقل أبني تطبيقات أصلية لـ iOS و macOS والويب — مُصمَّمة من الصفر لتعمل النصوص العربية وتجربتها على الشاشة كما ينبغي.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#work" data-hover data-i18n="heroCtaWork">تصفّح الأعمال ↓</a>
+            <a class="btn-ghost" href="#contact" data-hover data-i18n="heroCtaContact">تواصل معي</a>
+          </div>
+          <div class="scroll-cue mono"><span data-i18n="scroll">مرّر</span><span class="track"><i></i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="mq-track" id="heroMq"></div></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" data-sec="01" data-sec-en="Manifesto" data-sec-ar="البيان">
+    <div class="manifesto-sticky">
+      <div class="wrap">
+        <span class="mono" data-i18n="maniTag">01 — الفكرة</span>
+        <p class="mani-text" id="maniText">معظم البرمجيات تعامل <span class="w hl">العربية</span> كترجمة. أنا أبنيها <span class="w hl">كأصل</span> — <span class="w hl">اتجاهاً</span> <span class="w hl">ومحاذاةً</span> وكل التفاصيل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" data-sec="02" data-sec-en="Work" data-sec-ar="الأعمال">
+    <div class="wrap work-head">
+      <h2 data-i18n="workTitle">أعمال<br>مختارة</h2>
+      <span class="mono" data-i18n="workCount">06 مشاريع منشورة — مرّر</span>
+    </div>
+    <div class="panels wrap" id="panels">
+
+      <!-- 01 Musaidi -->
+      <article class="panel" data-i="0">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">01<em>/06</em></span>
+              <span class="p-status mono" data-i18n="musaidiStatus">الرئيسي · آيفون · 1.4.8 · صدر</span>
+            </div>
+            <h3 class="p-name" data-i18n="musaidiName">مساعدي</h3>
+            <p class="p-sub" data-i18n="musaidiSub">مساعدك العربي</p>
+            <p class="p-desc" data-i18n="musaidiDesc">تكلّم بالعربية كما تكلّم صديقاً. تعود إليك ملاحظات ومهام وتذكيرات — مصنّفة ومرتّبة ومنتهية.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" lang="en" dir="ltr">SwiftUI · SwiftData · Gemini · iOS</span>
+              <button type="button" class="p-btn" data-case="musaidi" data-hover aria-label="تفاصيل مشروع مساعدي"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://github.com/sakrfaisal/musaidi/releases/tag/v1.4.8" target="_blank" rel="noopener" data-hover data-aria-en="Release v1.4.8 — Musaidi" data-aria-ar="إصدار 1.4.8 — مساعدي"><span data-i18n="releaseLabel">إصدار 1.4.8</span> <span class="arr" aria-hidden="true">↖</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/musaidi" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Musaidi" data-aria-ar="GitHub — مساعدي">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 200 340">
+              <rect class="mock-line draw" x="35" y="8" width="130" height="324" rx="26"/>
+              <line class="mock-dim draw" x1="82" y1="24" x2="118" y2="24"/>
+              <text class="mock-ar fade-el" x="148" y="66" text-anchor="end" data-en="Musaidi" data-ar="مساعدي">مساعدي</text>
+              <circle class="mock-fill fade-el" cx="100" cy="128" r="26"/>
+              <rect class="fade-el svg-signal-fill" x="96" y="114" width="8" height="20" rx="4"/>
+              <path class="mock-line draw" d="M84 132 a16 16 0 0 0 32 0 M100 148 v10"/>
+              <g class="fade-el">
+                <rect class="mock-dim" x="52" y="196" width="96" height="34" rx="8"/>
+                <circle class="mock-fill" cx="136" cy="213" r="5"/>
+                <line class="mock-dim" x1="62" y1="208" x2="122" y2="208"/><line class="mock-dim" x1="62" y1="219" x2="104" y2="219"/>
+              </g>
+              <g class="fade-el">
+                <rect class="mock-dim" x="52" y="242" width="96" height="34" rx="8"/>
+                <path class="mock-line" d="M131 259 l4 4 l7 -8"/>
+                <line class="mock-dim" x1="62" y1="254" x2="118" y2="254"/><line class="mock-dim" x1="62" y1="265" x2="98" y2="265"/>
+              </g>
+              <g class="fade-el">
+                <rect class="mock-dim" x="52" y="288" width="96" height="34" rx="8"/>
+                <circle class="mock-line" cx="136" cy="305" r="6"/><path class="mock-line" d="M136 301 v4 l3 2"/>
+                <line class="mock-dim" x1="62" y1="300" x2="114" y2="300"/><line class="mock-dim" x1="62" y1="311" x2="92" y2="311"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+      <!-- 02 BidiFix -->
+      <article class="panel" data-i="1">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">02<em>/06</em></span>
+              <span class="p-status mono" data-i18n="bidiStatus">شريط قوائم macOS · 1.1.0 · للتنزيل</span>
+            </div>
+            <h3 class="p-name" data-i18n="bidiName">إصلاح الاتجاه</h3>
+            <p class="p-sub" data-i18n="bidifixSub">BidiFix — الاتجاه يُصلَح</p>
+            <p class="p-desc" data-i18n="bidiDesc">تلتقي العربية بالإنجليزية فتنهار الجملة. نقرة واحدة في شريط القوائم تعيد كل كلمة إلى مكانها.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" lang="en" dir="ltr">Swift · macOS · Unicode BiDi</span>
+              <button type="button" class="p-btn" data-case="bidifix" data-hover aria-label="تفاصيل مشروع BidiFix"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0" target="_blank" rel="noopener" data-hover data-aria-en="Download v1.1.0 — BidiFix" data-aria-ar="تنزيل 1.1.0 — BidiFix"><span data-i18n="downloadLabel">تنزيل 1.1.0</span> <span class="arr" aria-hidden="true">↖</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/BidiFix" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — BidiFix" data-aria-ar="GitHub — BidiFix">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 360 260">
+              <rect class="mock-line draw" x="8" y="8" width="344" height="244"/>
+              <line class="mock-dim draw" x1="8" y1="40" x2="352" y2="40"/>
+              <circle class="mock-dim fade-el" cx="28" cy="24" r="5"/><circle class="mock-dim fade-el" cx="48" cy="24" r="5"/>
+              <rect class="mock-fill fade-el" x="300" y="14" width="38" height="20"/>
+              <text class="mock-text fade-el svg-dark-fill" x="310" y="28">⇄</text>
+              <text class="mock-ar fade-el" x="330" y="92" text-anchor="end" data-en="Meeting" data-ar="اجتماع">اجتماع</text>
+              <text class="mock-text fade-el svg-fs-15-signal" x="30" y="92" data-en="Monday 10:00" data-ar="&#x2067;الاثنين 10:00&#x2069;">&#x2067;الاثنين 10:00&#x2069;</text>
+              <line class="mock-dim draw" x1="30" y1="116" x2="330" y2="116"/>
+              <text class="mock-ar fade-el" x="330" y="156" text-anchor="end" data-en="Version" data-ar="النسخة">النسخة</text>
+              <text class="mock-text fade-el svg-fs-15-signal" x="30" y="156">2.0</text>
+              <text class="mock-ar fade-el" x="330" y="196" text-anchor="end" data-en="Ready to ship" data-ar="جاهزة للإطلاق">جاهزة للإطلاق</text>
+              <path class="mock-line draw svg-signal-stroke" d="M30 222 h300 M318 214 l12 8 l-12 8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+      <!-- 03 ParcelPair -->
+      <article class="panel" data-i="2">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">03<em>/06</em></span>
+              <span class="p-status mono" data-i18n="parcelStatus">تطبيق ويب · PWA · يعمل الآن</span>
+            </div>
+            <h3 class="p-name latin-name" lang="en" data-i18n="parcelName">ParcelPair</h3>
+            <p class="p-sub" data-i18n="parcelSub">ملف PDF واحد، وطباعتان نظيفتان</p>
+            <p class="p-desc" data-i18n="parcelDesc">أداة متصفح محلية لفصل وقص ملصقات الشحن الحرارية 4×6 وفواتير التعبئة بدقة متجهية. بلا رفع ملفات، وبمعالجة دفعات سريعة.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" lang="en" dir="ltr">JavaScript · Vite · pdf-lib · Cloudflare Workers</span>
+              <button type="button" class="p-btn" data-case="parcelpair" data-hover aria-label="تفاصيل مشروع ParcelPair"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://app.parcelpair.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — ParcelPair" data-aria-ar="افتح الموقع — ParcelPair"><span data-i18n="openLive">افتح الموقع</span> <span class="arr" aria-hidden="true">↖</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/parcel-pair" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — ParcelPair" data-aria-ar="GitHub — ParcelPair">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 360 280">
+              <rect class="mock-line draw" x="16" y="14" width="328" height="218"/>
+              <line class="mock-line draw svg-dashed" x1="180" y1="8" x2="180" y2="238"/>
+              <text class="mock-text fade-el svg-signal-fill" x="32" y="42" data-en="4×6 LABEL" data-ar="&#x2067;ملصق 4×6&#x2069;">&#x2067;ملصق 4×6&#x2069;</text>
+              <line class="mock-dim draw" x1="32" y1="58" x2="156" y2="58"/>
+              <line class="mock-dim draw" x1="32" y1="74" x2="128" y2="74"/>
+              <line class="mock-dim draw" x1="32" y1="88" x2="144" y2="88"/>
+              <line class="mock-dim draw" x1="32" y1="102" x2="108" y2="102"/>
+              <g class="fade-el">
+                <line class="mock-line svg-sw-3" x1="34" y1="126" x2="34" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="42" y1="126" x2="42" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="49" y1="126" x2="49" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="58" y1="126" x2="58" y2="178"/>
+                <line class="mock-line svg-sw-25" x1="65" y1="126" x2="65" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="74" y1="126" x2="74" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="84" y1="126" x2="84" y2="178"/>
+                <line class="mock-line svg-sw-3" x1="91" y1="126" x2="91" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="100" y1="126" x2="100" y2="178"/>
+                <line class="mock-line svg-sw-4" x1="108" y1="126" x2="108" y2="178"/>
+                <line class="mock-line svg-sw-2" x1="118" y1="126" x2="118" y2="178"/>
+                <line class="mock-line svg-sw-35" x1="126" y1="126" x2="126" y2="178"/>
+                <line class="mock-line svg-sw-15" x1="136" y1="126" x2="136" y2="178"/>
+                <line class="mock-line svg-sw-3" x1="143" y1="126" x2="143" y2="178"/>
+                <line class="mock-line svg-sw-2" x1="152" y1="126" x2="152" y2="178"/>
+              </g>
+              <line class="mock-dim draw" x1="48" y1="194" x2="140" y2="194"/>
+              <rect class="mock-fill fade-el" x="200" y="28" width="46" height="20" rx="2"/>
+              <text class="mock-text fade-el svg-dark-badge" x="223" y="42" text-anchor="middle">#1/N</text>
+              <line class="mock-dim draw" x1="200" y1="64" x2="324" y2="64"/>
+              <line class="mock-dim draw" x1="200" y1="90" x2="306" y2="90"/>
+              <line class="mock-dim draw" x1="200" y1="106" x2="280" y2="106"/>
+              <line class="mock-dim draw" x1="200" y1="132" x2="314" y2="132"/>
+              <line class="mock-dim draw" x1="200" y1="148" x2="268" y2="148"/>
+              <line class="mock-dim draw" x1="200" y1="174" x2="324" y2="174"/>
+              <line class="mock-line draw svg-signal-stroke" x1="256" y1="194" x2="324" y2="194"/>
+              <text class="mock-text fade-el" x="180" y="264" text-anchor="middle" data-en="LOCAL · ZERO UPLOAD" data-ar="&#x2067;محلي · بلا رفع&#x2069;">&#x2067;محلي · بلا رفع&#x2069;</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+      <!-- 04 Anki Toolbox -->
+      <article class="panel" data-i="3">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">04<em>/06</em></span>
+              <span class="p-status mono" data-i18n="ankiStatus">ورشة ويب محلية · يعمل الآن</span>
+            </div>
+            <h3 class="p-name long-name latin-name" lang="en" data-i18n="ankiName">Anki Toolbox</h3>
+            <p class="p-sub" data-i18n="ankiSub">ورشة متصفح محلية لملفات .apkg</p>
+            <p class="p-desc" data-i18n="ankiDesc">حرّر وافحص وحوّل وقارن حزم Anki بصيغة .apkg محلياً داخل المتصفح — مع الحفاظ التام على سجل المراجعة وجدولة FSRS والوسائط.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" lang="en" dir="ltr">TypeScript · Vite · sql.js WASM · Cloudflare Workers</span>
+              <button type="button" class="p-btn" data-case="ankitoolbox" data-hover aria-label="تفاصيل مشروع Anki Toolbox"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://app.ankitoolbox.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Anki Toolbox" data-aria-ar="افتح الموقع — Anki Toolbox"><span data-i18n="openLive">افتح الموقع</span> <span class="arr" aria-hidden="true">↖</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/anki-toolbox" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Anki Toolbox" data-aria-ar="GitHub — Anki Toolbox">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 360 280">
+              <rect class="mock-line draw" x="12" y="12" width="336" height="256"/>
+              <line class="mock-dim draw" x1="12" y1="48" x2="348" y2="48"/>
+              <rect class="mock-fill fade-el" x="26" y="20" width="60" height="20" rx="2"/>
+              <text class="mock-text fade-el svg-dark-badge" x="56" y="34" text-anchor="middle">.APKG</text>
+              <text class="mock-text fade-el" x="334" y="34" text-anchor="end" data-en="WASM · LOCAL" data-ar="&#x2067;محلي · WASM&#x2069;">&#x2067;محلي · WASM&#x2069;</text>
+              <g class="fade-el">
+                <rect class="mock-dim" x="26" y="64" width="146" height="72"/>
+                <text class="mock-text" x="99" y="96" text-anchor="middle" data-en="EDITOR" data-ar="المحرر">المحرر</text>
+                <line class="mock-dim" x1="48" y1="114" x2="150" y2="114"/>
+              </g>
+              <g class="fade-el">
+                <rect class="mock-dim" x="188" y="64" width="146" height="72"/>
+                <text class="mock-text" x="261" y="96" text-anchor="middle" data-en="INSPECTOR" data-ar="الفاحص">الفاحص</text>
+                <line class="mock-dim" x1="210" y1="114" x2="312" y2="114"/>
+              </g>
+              <g class="fade-el">
+                <rect class="mock-dim" x="26" y="150" width="146" height="72"/>
+                <text class="mock-text" x="99" y="182" text-anchor="middle" data-en="APKG → CSV" data-ar="&#x2067;تصدير CSV&#x2069;">&#x2067;تصدير CSV&#x2069;</text>
+                <line class="mock-dim" x1="48" y1="200" x2="150" y2="200"/>
+              </g>
+              <g class="fade-el">
+                <rect class="mock-dim" x="188" y="150" width="146" height="72"/>
+                <text class="mock-text" x="261" y="182" text-anchor="middle" data-en="DECK DIFF" data-ar="مقارنة الحزم">مقارنة الحزم</text>
+                <line class="mock-dim" x1="210" y1="200" x2="312" y2="200"/>
+              </g>
+              <line class="mock-dim draw" x1="12" y1="236" x2="348" y2="236"/>
+              <text class="mock-text fade-el svg-signal-fill" x="180" y="256" text-anchor="middle" data-en="ANKI21B · FSRS SAFE" data-ar="&#x2067;يحفظ جدولة FSRS&#x2069;">&#x2067;يحفظ جدولة FSRS&#x2069;</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+      <!-- 05 Afaq Studio -->
+      <article class="panel" data-i="4">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">05<em>/06</em></span>
+              <span class="p-status mono" data-i18n="afaqStatus">موقع عميل · يعمل الآن</span>
+            </div>
+            <h3 class="p-name" data-i18n="afaqName">استوديو آفاق</h3>
+            <p class="p-sub" data-i18n="afaqSub">معرض عربي أصيل للدعوات اليدوية</p>
+            <p class="p-desc" data-i18n="afaqDesc">موقع عرض عربي مخصّص (RTL) لتصاميم الدعوات الإلكترونية والبشارات اليدوية — بمقدّمة ظرف مختوم، وبطاقات تفاعلية، وطلب مباشر عبر واتساب.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" lang="en" dir="ltr">React · TypeScript · RTL · Cloudflare Workers</span>
+              <button type="button" class="p-btn" data-case="afaq" data-hover aria-label="تفاصيل مشروع استوديو آفاق"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://web.afaq-studio.workers.dev/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Afaq Studio" data-aria-ar="افتح الموقع — استوديو آفاق"><span data-i18n="openLive">افتح الموقع</span> <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 340 300">
+              <rect class="mock-dim draw" x="62" y="24" width="224" height="196" transform="rotate(-4 174 122)"/>
+              <rect class="mock-dim draw" x="56" y="34" width="234" height="196" transform="rotate(3 173 132)"/>
+              <rect class="mock-line draw svg-panel4-fill" x="44" y="48" width="252" height="196"/>
+              <path class="mock-line draw" d="M44 48 L170 140 L296 48"/>
+              <circle class="mock-fill fade-el" cx="170" cy="140" r="18"/>
+              <circle class="fade-el svg-ring-inner" cx="170" cy="140" r="12"/>
+              <text class="mock-ar fade-el svg-fs-20" x="170" y="196" text-anchor="middle" data-en="AFAQ" data-ar="آفاق">آفاق</text>
+              <line class="mock-dim draw" x1="96" y1="214" x2="244" y2="214"/>
+              <line class="mock-dim draw" x1="126" y1="224" x2="214" y2="224"/>
+              <text class="mock-text fade-el svg-signal-fill" x="170" y="276" text-anchor="middle" data-en="RTL · HANDMADE SHOWCASE" data-ar="معرض عربي يدوي">معرض عربي يدوي</text>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+      <!-- 06 Turkish Study Notebook -->
+      <article class="panel" data-i="5">
+        <div class="panel-in">
+          <div>
+            <div class="p-top">
+              <span class="p-index">06<em>/06</em></span>
+              <span class="p-status mono" data-i18n="turkStatus">تطبيق ويب · يعمل الآن</span>
+            </div>
+            <h3 class="p-name long-name" data-i18n="turkName">دفتر التركية</h3>
+            <p class="p-sub" data-i18n="turkSub">التركية مشروحة بالعربية</p>
+            <p class="p-desc" data-i18n="turkDesc">تعلّم التركية مشروحاً بالعربية — لأن الترجمة مرتين ليست طريقة للتعلّم. ورفيق من 44 درساً قيد التطوير.</p>
+            <div class="p-foot">
+              <span class="p-stack mono" data-i18n="turkStack">ويب · تجربة عربية أولاً · تعليم</span>
+              <button type="button" class="p-btn" data-case="turkish" data-hover aria-label="تفاصيل مشروع دفتر التركية"><span data-i18n="caseBtn">تفاصيل المشروع +</span></button>
+              <a class="p-link" href="https://turkish-course-sums.vercel.app/" target="_blank" rel="noopener" data-hover data-aria-en="Open live — Turkish Study Notebook" data-aria-ar="افتح الموقع — دفتر التركية"><span data-i18n="openLive">افتح الموقع</span> <span class="arr" aria-hidden="true">↖</span></a>
+              <a class="p-link" href="https://github.com/sakrfaisal/turkish-course-sums" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — Turkish Study Notebook" data-aria-ar="GitHub — دفتر التركية">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+            </div>
+          </div>
+          <div class="p-mock" aria-hidden="true">
+            <svg viewBox="0 0 340 300">
+              <rect class="mock-line draw" x="30" y="10" width="280" height="280"/>
+              <line class="mock-dim draw" x1="66" y1="10" x2="66" y2="290"/>
+              <circle class="mock-dim fade-el" cx="48" cy="52" r="7"/><circle class="mock-dim fade-el" cx="48" cy="110" r="7"/>
+              <circle class="mock-dim fade-el" cx="48" cy="168" r="7"/><circle class="mock-dim fade-el" cx="48" cy="226" r="7"/>
+              <text class="mock-text fade-el svg-fs-16" x="86" y="60">Merhaba</text>
+              <text class="mock-ar fade-el" x="292" y="60" text-anchor="end" data-en="Hello" data-ar="مرحباً">مرحباً</text>
+              <line class="mock-dim draw" x1="86" y1="82" x2="292" y2="82"/>
+              <text class="mock-text fade-el svg-fs-13" x="86" y="118">Kolay gelsin</text>
+              <text class="mock-ar fade-el" x="292" y="118" text-anchor="end" data-en="Good luck" data-ar="بالتوفيق">بالتوفيق</text>
+              <line class="mock-dim draw" x1="86" y1="140" x2="292" y2="140"/>
+              <text class="mock-text fade-el svg-fs-16" x="86" y="176">Görüşürüz</text>
+              <text class="mock-ar fade-el" x="292" y="176" text-anchor="end" data-en="See you" data-ar="أراك لاحقاً">أراك لاحقاً</text>
+              <line class="mock-dim draw" x1="86" y1="198" x2="292" y2="198"/>
+              <text class="mock-text fade-el svg-fs-13-signal" x="86" y="248" data-en="44 LESSONS" data-ar="&#x2067;44 درساً&#x2069;">&#x2067;44 درساً&#x2069;</text>
+              <rect class="mock-fill fade-el" x="86" y="260" width="120" height="6"/>
+              <rect class="mock-dim fade-el" x="206" y="260" width="86" height="6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="p-scrim" aria-hidden="true"></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BIDI MOMENT: interactive mixed-direction lab -->
+  <section id="direction" class="bidi" data-sec="03" data-sec-en="Direction" data-sec-ar="الاتجاه">
+    <div class="wrap">
+      <span class="mono" data-i18n="bidiTag">03 — التوقيع</span>
+      <h2 data-i18n="bidiTitle">الاتجاه ليس<br>تفصيلاً.</h2>
+      <p class="sub" data-i18n="bidiSub">عرض حي واحد، عن قصد: هذه الجمل تخلط العربية بالإنجليزية كما تفعل الرسائل الحقيقية — وتبدأ مكسورة. اختر مثالاً أو اكتب نصّك، وشاهد الكلمات تعود إلى مكانها، ثم انسخ النص مُصلَحاً بمحارف Unicode.</p>
+      <div class="bidi-presets" role="group" aria-label="أمثلة">
+        <button type="button" class="bidi-preset active" data-preset="message" data-hover data-i18n="presetMsg">رسالة</button>
+        <button type="button" class="bidi-preset" data-preset="appui" data-hover data-i18n="presetApp">واجهة تطبيق</button>
+        <button type="button" class="bidi-preset" data-preset="proposal" data-hover data-i18n="presetProp">عرض سعر</button>
+      </div>
+      <div class="bidi-stage">
+        <span class="stage-tag mono" id="bidiTag2">عرض حي — نص مختلط الاتجاه</span>
+        <div id="bidiSentence" lang="ar" aria-label="اجتمعنا مع فريق التسويق لمناقشة إطلاق Version 2.0 يوم Monday الساعة 10:00"></div>
+      </div>
+      <div class="bidi-controls">
+        <button id="bidiBtn" type="button" data-hover><span id="bidiBtnTxt">أصلحها</span><span aria-hidden="true">⇄</span></button>
+        <button id="bidiCopyBtn" type="button" class="bidi-copy-btn" data-hover><span id="bidiCopyTxt" data-i18n="bidiCopy">نسخ النص المُصلَح</span></button>
+        <span id="bidiState" class="mono" aria-live="polite"></span>
+        <span id="bidiCopyStatus" class="visually-hidden" aria-live="polite"></span>
+      </div>
+      <p class="bidi-cta">
+        <span data-i18n="bidiCtaLead">تواجه هذه المشكلة يومياً على macOS؟</span>
+        <a href="https://github.com/sakrfaisal/BidiFix/releases/tag/v1.1.0" target="_blank" rel="noopener" data-hover><span data-i18n="bidiCtaLink">نزّل BidiFix v1.1.0</span> <span class="arr" aria-hidden="true">↖</span></a>
+      </p>
+      <form class="bidi-custom" id="bidiCustomForm">
+        <label class="visually-hidden" for="bidiCustomInput" data-i18n="bidiInputLabel">جرّب جملتك الخاصة المختلطة بين العربية والإنجليزية</label>
+        <input id="bidiCustomInput" type="text" maxlength="140" autocomplete="off" placeholder="اكتب جملة مختلطة بين العربية والإنجليزية لتجربتها..." />
+        <button type="submit" data-hover data-i18n="bidiApply">جرّب الجملة</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" data-sec="04" data-sec-en="Skills" data-sec-ar="المهارات">
+    <div class="wrap"><span class="mono" data-i18n="skillsTag">04 — العدة</span></div>
+    <div class="skill-row"><div class="skill-track" id="skillRow1"></div></div>
+    <div class="skill-row"><div class="skill-track" id="skillRow2"></div></div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="journey" data-sec="05" data-sec-en="Journey" data-sec-ar="الرحلة">
+    <div class="wrap">
+      <span class="mono signal-txt" data-i18n="journeyTag">05 — الرحلة</span>
+      <h2 class="mt-1" data-i18n="journeyTitle">ثلاث دول.<br>واتجاه واحد.</h2>
+      <div class="j-track">
+        <div class="j-line"><i id="jLineFill"></i></div>
+        <div class="j-stop">
+          <span class="where mono" data-i18n="j1Where">اليمن — الجذور</span>
+          <h3 data-i18n="j1Title">العربية هي البيت</h3>
+          <p data-i18n="j1Desc">اللغة التي أفكّر وأمزح وأحلم بها. ولهذا يزعجني كسر العربية في البرمجيات بما يكفي لإصلاحه.</p>
+        </div>
+        <div class="j-stop">
+          <span class="where mono" data-i18n="j2Where">السعودية — النشأة</span>
+          <h3 data-i18n="j2Title">تعلّم ذاتي على الويب</h3>
+          <p data-i18n="j2Desc">من HTML إلى React إلى TypeScript، أبني المواقع والأدوات وأتعلّم كيف تُشحن المنتجات فعلاً.</p>
+        </div>
+        <div class="j-stop">
+          <span class="where mono" data-i18n="j3Where">كارابوك، تركيا — الآن</span>
+          <h3 data-i18n="j3Title">جامعة وتركية و Swift</h3>
+          <p data-i18n="j3Desc">أتعلّم التركية في TÖMER، وأبني منتجات عربية أولاً، وأستعد للهندسة الكهربائية والإلكترونية.</p>
+        </div>
+        <div class="j-stop">
+          <span class="where mono" data-i18n="j4Where">التالي</span>
+          <h3 data-i18n="j4Title">الدوائر، رسمياً</h3>
+          <p data-i18n="j4Desc">الهندسة الكهربائية في جامعة كارابوك — حيث يلتقي الكود بالعالم المادي. وخط المنتجات يستمر في النمو.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services" data-sec="06" data-sec-en="Services" data-sec-ar="الخدمات">
+    <div class="wrap">
+      <div class="services-head">
+        <div>
+          <span class="mono signal-txt" data-i18n="srvTag">06 — الخدمات</span>
+          <h2 data-i18n="srvTitle">ما أبنيه<br>للعملاء.</h2>
+        </div>
+        <p class="sub" data-i18n="srvSub">مشاريع محدّدة تجمع بين الحرفية العربية الأصلية، والسرعة في التنفيذ، والهندسة التي تحترم خصوصية المستخدم.</p>
+      </div>
+      <div class="srv-grid">
+        <article class="srv-card">
+          <span class="srv-num">01</span>
+          <h3 data-i18n="srv1Title">مواقع عربية وثنائية اللغة</h3>
+          <p data-i18n="srv1Desc">مواقع سريعة مصمَّمة أصلياً باتجاه RTL مع خطوط عربية متصلة، وتباعد صحيح، وتحسين لمحركات البحث (SEO) بدون اهتزاز في التخطيط.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">02</span>
+          <h3 data-i18n="srv2Title">أدوات ويب محلية و PWA</h3>
+          <p data-i18n="srv2Desc">أدوات متصفح وتطبيقات معالجة ملفات و PDF و WASM تعمل محلياً على جهاز المستخدم بالكامل دون رفع أي بيانات إلى الخوادم.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">03</span>
+          <h3 data-i18n="srv3Title">تطبيقات iOS و macOS أصلية</h3>
+          <p data-i18n="srv3Desc">تطبيقات Swift و SwiftUI لأجهزة آيفون و macOS — أدوات شريط قوائم، وتخزين محلي عبر SwiftData، وتدفقات التقاط ذكية بالذكاء الاصطناعي.</p>
+        </article>
+        <article class="srv-card">
+          <span class="srv-num">04</span>
+          <h3 data-i18n="srv4Title">تدقيق وإصلاح RTL و BiDi</h3>
+          <p data-i18n="srv4Desc">تشخيص وإصلاح أخطاء تداخل العربية والإنجليزية، والأسهم المعكوسة، ومشاكل تباعد الحروف، وترتيب Unicode في تطبيقات الويب والأصلية.</p>
+        </article>
+      </div>
+      <div class="srv-cta">
+        <span data-i18n="srvCtaNote">لديك فكرة أو مشروع واضح؟ أرسل ملخصاً قصيراً بالعربية أو الإنجليزية أو التركية.</span>
+        <a class="btn-primary" href="#contact" data-hover data-i18n="srvCtaBtn">ابدأ محادثة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLIER ARCHIVE -->
+  <section class="earlier">
+    <div class="wrap">
+      <span class="mono" data-i18n="earlierTag">أرشيف ويب سابق</span>
+      <ul>
+        <li>
+          <div class="e-main"><b lang="en">github-profile-master</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier1">مستكشف ملفات بـ React و TypeScript</span>
+          <div class="e-links">
+            <a href="https://github.com/sakrfaisal/github-profile-master" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — github-profile-master" data-aria-ar="GitHub — github-profile-master">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="e-main"><b lang="en">space-tourism-website</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier2">موقع متعدد الصفحات، إتقان تخطيط</span>
+          <div class="e-links">
+            <a href="https://sakrfaisal.github.io/space-tourism-website/" target="_blank" rel="noopener" data-hover data-aria-en="Live — space-tourism-website" data-aria-ar="معاينة — space-tourism-website"><span data-i18n="liveShort">معاينة</span> <span class="arr" aria-hidden="true">↖</span></a>
+            <a href="https://github.com/sakrfaisal/space-tourism-website" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — space-tourism-website" data-aria-ar="GitHub — space-tourism-website">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+          </div>
+        </li>
+        <li>
+          <div class="e-main"><b lang="en">url-shortener-landing-page</b><span class="e-year">2025</span></div>
+          <span class="e-desc" data-i18n="earlier3">صفحة هبوط بواجهة اختصار عاملة</span>
+          <div class="e-links">
+            <a href="https://sakrfaisal.github.io/url-shortener-landing-page/" target="_blank" rel="noopener" data-hover data-aria-en="Live — url-shortener-landing-page" data-aria-ar="معاينة — url-shortener-landing-page"><span data-i18n="liveShort">معاينة</span> <span class="arr" aria-hidden="true">↖</span></a>
+            <a href="https://github.com/sakrfaisal/url-shortener-landing-page" target="_blank" rel="noopener" data-hover data-aria-en="GitHub — url-shortener-landing-page" data-aria-ar="GitHub — url-shortener-landing-page">GitHub <span class="arr" aria-hidden="true">↖</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" data-sec="07" data-sec-en="Contact" data-sec-ar="تواصل">
+    <div class="wrap">
+      <div class="contact-top">
+        <span class="mono" data-i18n="contactTag">07 — تواصل</span>
+        <div class="avail"><span class="avail-dot" aria-hidden="true"></span><span class="mono" data-i18n="availText">متاح لمشاريع العمل الحر والتعاون</span></div>
+      </div>
+      <h2>
+        <span class="big-line outline" data-i18n="contactLine1">لنبنِ شيئاً</span>
+        <span class="big-line signal" data-i18n="contactLine2">معاً</span>
+      </h2>
+      <p data-i18n="contactSub">فكرة منتج عربي، أو خطأ اتجاه يفسد يومك، أو دوائر و Swift — اكتب بالعربية أو الإنجليزية أو بأفضل تركية عندك.</p>
+      <div class="contact-links">
+        <a class="magnet" href="mailto:alhetar.sakhr@gmail.com" data-hover><span data-i18n="lblEmail">البريد الإلكتروني</span> · <span dir="ltr" lang="en">alhetar.sakhr@gmail.com</span> <span class="arr" aria-hidden="true">↖</span></a>
+        <button type="button" class="magnet magnet-copy" id="copyEmailBtn" data-hover><span id="copyEmailTxt" data-i18n="copyEmail">نسخ البريد</span></button>
+        <span class="visually-hidden" id="copyStatus" aria-live="polite"></span>
+        <a class="magnet" href="https://github.com/sakrfaisal" target="_blank" rel="noopener" data-hover><span data-i18n="lblGithub">جيت هب</span> · <span dir="ltr" lang="en">@sakrfaisal</span> <span class="arr" aria-hidden="true">↖</span></a>
+        <a class="magnet" href="https://x.com/dev_sakhr" target="_blank" rel="noopener" data-hover><span data-i18n="lblX">منصة X</span> · <span dir="ltr" lang="en">@dev_sakhr</span> <span class="arr" aria-hidden="true">↖</span></a>
+        <button type="button" class="magnet magnet-print" id="printPortfolioBtn" data-hover><span data-i18n="printBtn">حفظ كـ PDF / طباعة</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 <span data-i18n="footName">صخر الهتار</span> — <span data-i18n="footPlace">كارابوك، تركيا</span></span>
+    <span class="mono" data-i18n="footNote">صفحة واحدة، اتجاهان</span>
+    <a href="#top" id="toTop" data-hover data-i18n="backTop">العودة للأعلى ↑</a>
+  </div>
+</footer>
+
+<!-- Native Case Study Modal Dialog -->
+<dialog id="caseDialog" class="case-dialog" closedby="any" aria-labelledby="caseTitle">
+  <div class="cd-head">
+    <div>
+      <span class="cd-kicker mono" id="caseKicker">01/06 — الرئيسي</span>
+      <h1 class="cd-title" id="caseTitle">مساعدي</h1>
+      <p class="cd-sub" id="caseSub"></p>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="cd-close" value="close" id="caseCloseBtn" aria-label="إغلاق تفاصيل المشروع">×</button>
+    </form>
+  </div>
+  <div class="cd-body" tabindex="0" data-lenis-prevent>
+    <div class="cd-stats" id="caseStats"></div>
+    <div class="cd-media" id="caseMedia" hidden></div>
+    <section class="cd-section">
+      <h2 data-i18n="cdProblemHead">المشكلة</h2>
+      <p id="caseProblem"></p>
+    </section>
+    <section class="cd-section">
+      <h2 data-i18n="cdArchHead">الهندسة والقرارات التقنية</h2>
+      <ul class="cd-list" id="caseArch"></ul>
+    </section>
+    <section class="cd-section">
+      <h2 data-i18n="cdStackHead">الأدوات والحالة</h2>
+      <div class="cd-meta" id="caseStack"></div>
+    </section>
+    <section class="cd-section">
+      <h2 data-i18n="cdLinksHead">الروابط</h2>
+      <div class="cd-links" id="caseLinks"></div>
+    </section>
+  </div>
+  <div class="cd-foot">
+    <button type="button" class="cd-nav-btn" id="casePrevBtn"><span id="casePrevArr" aria-hidden="true">→</span> <span data-i18n="cdPrev">السابق</span></button>
+    <button type="button" class="cd-copy-btn" id="caseCopyLinkBtn"><span id="caseCopyLinkTxt" data-i18n="cdCopyLink">نسخ رابط المشروع</span></button>
+    <span class="visually-hidden" id="caseCopyStatus" aria-live="polite"></span>
+    <button type="button" class="cd-nav-btn" id="caseNextBtn"><span data-i18n="cdNext">التالي</span> <span id="caseNextArr" aria-hidden="true">←</span></button>
+  </div>
+</dialog>
+
+</body>
+</html>
