@@ -612,8 +612,8 @@
     ar: ["تطبيقات عربية أولاً.", "أدوات Swift.", "وكلاء ذكاء اصطناعي.", "لعالم الاتجاهين."]
   };
   var MARQUEE = {
-    en: ["Arabic-first", "Swift", "Right-to-left", "Karabük", "Musaidi", "BidiFix", "ParcelPair", "Anki Toolbox", "Afaq Studio"],
-    ar: ["العربية أولاً", "Swift", "من اليمين لليسار", "كارابوك", "مساعدي", "BidiFix", "ParcelPair", "Anki Toolbox", "آفاق"]
+    en: ["Arabic-first", "Swift", "Right-to-left", "Karabük", "Musaidi", "BidiFix", "ParcelPair", "Anki Toolbox"],
+    ar: ["العربية أولاً", "Swift", "من اليمين لليسار", "كارابوك", "مساعدي", "BidiFix", "ParcelPair", "Anki Toolbox"]
   };
   var SKILLS = {
     en: [["Swift", "SwiftUI", "TypeScript", "React", "Arabic-first", "Direction"],
